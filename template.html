@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X1ps skins</title>
+<style>
+@font-face{font-family:O;src:url(data:font/ttf;base64,@R@);font-weight:400}
+@font-face{font-family:O;src:url(data:font/ttf;base64,@S@);font-weight:600 800}
+:root{--bg:#060609;--c:#101016;--l:#ffffff17;--t:#f0eef8;--d:#98949f;--a:#b29cf0}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:15px/1.6 O,system-ui,sans-serif;overflow-x:hidden}
+body>canvas:first-child{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:10px;z-index:5;margin:10px auto 0;width:min(720px,94%);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 18px;border:1px solid var(--l);border-radius:40px;background:#0c0c12dd;backdrop-filter:blur(14px)}
+nav b{font-weight:800}nav div{display:flex;gap:2px}nav div a{padding:6px 11px;border-radius:30px;color:var(--d);font-size:13.5px}nav div a:hover{background:#ffffff14;color:var(--t)}
+@media(max-width:520px){nav div a.h{display:none}}
+section,header,footer{width:min(980px,92%);margin:0 auto;text-align:center}
+header{padding:80px 0 40px}
+h1{font-size:clamp(38px,9vw,80px);line-height:1.05;letter-spacing:-.03em}
+em{display:block;font-family:Georgia,serif;font-weight:400;background:linear-gradient(90deg,#d9ccff,#8fa8ff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+header p{max-width:520px;margin:18px auto 26px;color:var(--d)}
+.b{display:inline-block;padding:13px 26px;border-radius:30px;font:600 15px O,sans-serif;border:1px solid var(--l);background:#ffffff0a;color:var(--t);cursor:pointer;margin:4px}
+.p{background:linear-gradient(#efe9ff,#c4b0fa);color:#17102b;box-shadow:0 0 36px #b29cf055;border:0}
+.b:disabled{opacity:.55;cursor:default}
+.old{margin:10px auto;border:1px solid var(--l);border-radius:22px;padding:8px;background:var(--c);box-shadow:0 -10px 60px #b29cf02b}
+.old img{width:100%;display:block;border-radius:16px}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;margin-top:8px}.tabs .b{padding:8px 18px;font-size:13px}.tabs .on{border-color:var(--a);background:#b29cf026}
+h2{font-size:clamp(28px,6vw,44px);margin:90px 0 24px;letter-spacing:-.02em}h2 em{display:inline}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;text-align:left}
+.k{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:20px;transition:.25s}.k:hover{border-color:#b29cf080;transform:translateY(-3px)}
+.k h3{font-size:16px}.k p{color:var(--d);font-size:13.5px}
+.n{color:var(--a);font:600 12px O}
+.sup{background:var(--c);border:1px solid var(--l);border-radius:24px;padding:28px 18px}
+.sup .on{border-color:var(--a);background:#b29cf026}
+input{width:min(260px,100%);padding:12px 18px;border-radius:30px;border:1px solid var(--l);background:#ffffff08;color:var(--t);font:14px O;text-align:center;margin:8px}
+small{color:var(--d);display:block}
+footer{padding:70px 0 40px;color:var(--d);font-size:12.5px}
+
+.menu{margin-top:8px;border:1px solid var(--l);border-radius:26px;padding:10px;background:var(--c);box-shadow:0 -10px 70px #b29cf033}
+.sc{position:relative;border-radius:18px;padding:clamp(8px,3vw,34px);overflow:hidden;background:radial-gradient(circle at 15% 90%,#d9779a,transparent 45%),radial-gradient(circle at 90% 85%,#3c7a54,transparent 45%),linear-gradient(#41568f,#8d6f8c 60%,#c9906f)}
+.win{--m:.6;display:grid;grid-template-columns:170px 1fr;gap:10px;height:520px;padding:10px;border-radius:18px;text-align:left;border:1px solid #ffffff55;background:rgba(255,255,255,calc(var(--m)*.2));backdrop-filter:blur(calc(var(--m)*30px));-webkit-backdrop-filter:blur(calc(var(--m)*30px))}
+.side,.top{border:1px solid #ffffff30;border-radius:12px;background:#ffffff14}
+.side{padding:8px;display:flex;flex-direction:column;gap:3px;overflow:auto}.side b{padding:6px 8px 12px}
+.side button{font:600 13px O;color:#fff;text-align:left;background:none;border:1px solid transparent;border-radius:9px;padding:9px 10px;cursor:pointer;white-space:nowrap}
+.side button.on{background:#ffffff33;border-color:#ffffff55}
+.main{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.top{display:flex;gap:8px;align-items:center;padding:8px 10px}.top strong{font-size:14px;white-space:nowrap}
+.top input{flex:1;min-width:0;width:auto;margin:0;padding:6px 12px;text-align:left;font-size:13px;color:#fff;border-radius:9px}
+.top input::placeholder{color:#ffffffaa}
+.cards{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;align-content:start}
+.card{position:relative;font:600 12px O;color:#fff;text-align:left;padding:32px 8px 8px;border-radius:11px;border:1px solid #ffffff30;background:#ffffff17;cursor:pointer;min-width:0;transition:.2s}
+.card:hover{background:#ffffff2b}.card:hover .pic{transform:scale(1.08)}.card.on{border:2px solid #fff}
+.pic{display:flex;align-items:center;justify-content:center;height:70px;margin-bottom:7px;transition:.2s;font-size:22px}
+.pic img{width:62px;height:62px;object-fit:contain;image-rendering:pixelated}.pic img.bar{width:100%}
+.sw{position:absolute;top:8px;right:8px;width:28px;height:16px;border-radius:8px;background:#ffffff40}.sw:after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:6px;background:#fff;transition:.2s}
+.on .sw{background:#fff}.on .sw:after{left:14px;background:#111}
+.name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.matte{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--d);font-size:13px;margin-top:10px}.matte input{width:180px;margin:0;padding:0;accent-color:#b29cf0}
+@media(max-width:640px){.win{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:560px}.side{flex-direction:row;min-width:0}.side b{display:none}}
+.price{max-width:700px;margin:0 auto}.price .k{text-align:center;padding:28px 20px}.price strong{display:block;font-size:36px;margin:6px 0}
+details{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:15px 20px;text-align:left;max-width:700px;margin:0 auto 10px}summary{cursor:pointer;font-weight:600}details p{color:var(--d);margin-top:8px;font-size:14px}
+.logo{width:34px;height:20px;vertical-align:-3px;margin-right:8px}.hero .logo{width:150px;height:88px;margin:0 0 18px;filter:drop-shadow(0 0 28px #b29cf066)}
+header{padding-top:52px}
+.plans{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:14px}.plans .k{position:relative;flex:1 1 160px;max-width:240px;padding:26px 12px 18px;text-align:center}.plans strong{display:block;font-size:30px;margin:4px 0}.plans .b{padding:10px 16px;font-size:13px;margin-top:10px}
+.plans .best{border-color:#b29cf0;box-shadow:0 0 40px #b29cf033}.plans i{position:absolute;top:-10px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px O;background:#c4b0fa;color:#17102b;padding:2px 10px;border-radius:10px}
+.orb{width:56px;height:56px;border-radius:50%;box-shadow:0 6px 16px #0006}
+#fx{position:absolute;left:0;top:0;width:100%;height:760px;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+#paid{border:1px solid #b29cf0;border-radius:18px;background:var(--c);padding:16px;margin:0 auto 30px;max-width:480px}#paid p{margin:0}#pc{display:block;font:600 22px O;letter-spacing:.04em;user-select:all}
+.soon{font:600 11px O;color:#b29cf0;border:1px solid #b29cf066;border-radius:10px;padding:1px 8px;margin-left:4px;white-space:nowrap;vertical-align:2px}
+</style></head><body><canvas></canvas>
+<nav><b>@LOGO@X1ps skins</b><div><a class="h" href="#in">Что внутри</a><a class="h" href="#go">Установка</a><a href="#price">Цены</a><a href="#help">Помощь</a></div></nav>
+<canvas id="fx"></canvas><header><div id="paid" hidden><p id="pt">Проверяю оплату…</p><output id="pc"></output></div><div class="hero">@LOGO@</div><h1>Твой стиль<em>на сервере</em></h1>
+<p>X1ps Skins — визуальный мод для Minecraft 1.21.4 и 1.21.11: броня, оружие, талисманы и многое другое.<br>Меню ниже живое — попробуй мод прямо здесь.</p>
+<button class="b p" type="button" onclick="this.nextElementSibling.nextElementSibling.hidden=false">Скачать для Windows&nbsp;&nbsp;→</button><a class="b" href="#in">Что внутри</a><small role="status" hidden>Файл мода скоро появится.</small></header>
+<section id="menu"><div class="menu"><div class="sc"><div class="win"><div class="side"><b>X1ps skins</b></div>
+<div class="main"><div class="top"><strong id="ttl"></strong><input id="q" placeholder="Поиск" aria-label="Поиск"></div><div class="cards"></div></div></div></div></div>
+<label class="matte">Матовость <input id="m" type="range" min="0" max="100" value="60"></label>
+<small>Нажимайте на разделы и карточки. Это демо меню на сайте, не сам мод.</small></section>
+<section id="in"><h2>Всё, что нужно, <em>уже внутри</em></h2><div class="g">
+<div class="k"><h3>Оружие и расходники</h3><p>Мечи, булава, яблоки, перка, зелья и другие предметы.</p></div>
+<div class="k"><h3>Броня</h3><p>13 паков, в том числе с показом прочности.</p></div>
+<div class="k"><h3>Талисманы и сферы</h3><p>Свои скины вместо стандартных.</p></div>
+<div class="k"><h3>Звуки</h3><p>Удар, крит, тотем и другие события.</p></div>
+<div class="k"><h3>Экран</h3><p>Прицел, руки, инвентарь, шрифты и боссбары.</p></div>
+<div class="k"><h3>Друзья и чат <i class="soon">скоро</i></h3><p>Кто где играет, вход к другу в один клик.</p></div>
+<div class="k"><h3>Облачные конфиги</h3><p>Сохрани, отправь другу, открой на другом ПК.</p></div>
+<div class="k"><h3>ИИ Ассистент Хипсик <i class="soon">скоро</i></h3><p>Помогает подобрать идеальные текстуры и сам меняет настройки меню по вашей просьбе.</p></div></div></section>
+<section id="go"><h2>Три шага <em>до игры</em></h2><div class="g">
+<div class="k"><span class="n">01</span><h3>Поставь Fabric</h3><p><a href="https://fabricmc.net/use/installer/">Fabric</a> для своей версии игры и <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>. Нужна Java 21.</p></div>
+<div class="k"><span class="n">02</span><h3>Добавь мод</h3><p>Положи файл мода в папку mods.</p></div>
+<div class="k"><span class="n">03</span><h3>Нажми правый Shift</h3><p>Выбери, что включить, и играй.</p></div></div></section>
+<section id="price"><h2>Простые <em>цены</em></h2><div class="plans"><div class="k "><h3>Неделя</h3><strong>39 ₽</strong><p>&nbsp;</p><button class="b" disabled>Оплата — скоро</button></div><div class="k "><h3>Месяц</h3><strong>129 ₽</strong><p>&nbsp;</p><button class="b" disabled>Оплата — скоро</button></div><div class="k "><h3>3 месяца</h3><strong>299 ₽</strong><p>≈ 100 ₽ в месяц</p><button class="b" disabled>Оплата — скоро</button></div><div class="k "><h3>Полгода</h3><strong>499 ₽</strong><p>≈ 83 ₽ в месяц</p><button class="b" disabled>Оплата — скоро</button></div><div class="k best"><i>Выгоднее всего</i><h3>Год</h3><strong>799 ₽</strong><p>≈ 67 ₽ в месяц</p><button class="b p" disabled>Оплата — скоро</button></div></div><small>Без подписки можно включить 5 любых скинов. Подписка открывает всё.</small></section>
+<section id="help"><h2>Нужна <em>помощь?</em></h2>
+<details><summary>Как открыть меню?</summary><p>Нажми правый Shift в игре.</p></details>
+<details><summary>На каких версиях работает?</summary><p>Minecraft 1.21.4 и 1.21.11 с Fabric.</p></details>
+<details><summary>Сколько стоит подписка?</summary><p>От 39 ₽ за неделю до 799 ₽ за год.</p></details>
+<button class="b p" disabled>Telegram — скоро</button></section>
+<footer>Не связано с Mojang и Microsoft.<br>Разработано gDev</footer>
+<script>
+const D=@DATA@,$=s=>document.querySelector(s),sel={};let cur='Броня';
+const side=$('.side'),box=$('.cards');
+for(const k in D){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{cur=k;$('#q').value='';show()};side.append(b)}
+function show(){$('#ttl').textContent=cur;side.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent==cur));
+const q=$('#q').value.toLowerCase();box.innerHTML='';
+[['Стандартный',''],...D[cur]].forEach(([n,src],i)=>{if(q&&!n.toLowerCase().includes(q))return;
+const c=document.createElement('button');c.className='card'+((sel[cur]||0)==i?' on':'');
+c.innerHTML='<i class="sw"></i><span class="pic">'+(src&&src[0]=='#'?'<i class="orb" style="background:radial-gradient(circle at 34% 30%,#fff,'+src+' 38%,#14101f)"></i>':src?'<img class="'+(cur=='Боссбары'?'bar':'')+'" src="'+src+'" alt="">':(i?'♪':'⊘'))+'</span><span class="name"></span>';
+c.querySelector('.name').textContent=n;c.onclick=()=>{sel[cur]=i;const t=box.scrollTop;show();box.scrollTop=t};box.append(c)})}
+$('#q').oninput=show;$('#m').oninput=e=>$('.win').style.setProperty('--m',e.target.value/100);show();
+const c=document.querySelector('canvas'),gl=c.getContext('webgl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(gl){const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
+gl.attachShader(pr,sh(35633,'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'));
+gl.attachShader(pr,sh(35632,`precision highp float;uniform vec2 r;uniform float t,k;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
+void main(){vec2 px=gl_FragCoord.xy/k,u=px/520.;float T=t*.06;
+vec2 w=vec2(fb(u+vec2(T,0)),fb(u+vec2(4.,-T)));float f=fb(u*1.3+w*2.2+vec2(-T*.7,T*.4));
+float ridge=pow(max(0.,1.-abs(f-.5)*5.),2.);
+vec2 g=fract(px/5.)-.5;float dot_=smoothstep(.34,.1,length(g));
+vec3 col=vec3(.023,.023,.035)+vec3(.16,.14,.24)*ridge*.55+vec3(.55,.49,.78)*ridge*dot_*.42;
+vec2 q=(px+vec2(t*4.,t*7.))/46.,id=floor(q);vec2 o=vec2(h(id),h(id+3.))*.7+.15;
+float star=step(.82,h(id+9.))*smoothstep(.05,.0,length(fract(q)-o))*(.5+.5*sin(t*1.7+h(id)*6.28));
+gl_FragColor=vec4(col+vec3(.8,.75,1.)*star,1.);}`));
+gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,5126,false,0,0);
+const R=gl.getUniformLocation(pr,'r'),T=gl.getUniformLocation(pr,'t'),K=gl.getUniformLocation(pr,'k');let last=-99;
+const draw=ms=>{if(ms-last>32){last=ms;const k=Math.min(devicePixelRatio||1,1.5),w=Math.round(innerWidth*k),H=Math.round(innerHeight*k);
+if(c.width!=w||c.height!=H){c.width=w;c.height=H;gl.viewport(0,0,w,H)}gl.uniform1f(K,k);gl.uniform1f(T,ms/1000);gl.drawArrays(4,0,3)}if(!still)requestAnimationFrame(draw)};
+requestAnimationFrame(draw)}
+</script><script>
+(()=>{const f=document.getElementById('fx'),g=f.getContext('2d'),S=13;let w,H,cols,rows,heat,on=true,last=0,p=null;
+const size=()=>{w=f.clientWidth;H=f.clientHeight;const k=Math.min(devicePixelRatio||1,2);f.width=w*k;f.height=H*k;g.setTransform(k,0,0,k,0,0);cols=Math.ceil(w/S);rows=Math.ceil(H/S);heat=new Float32Array(cols*rows)};
+const stamp=(x,y)=>{const R=7;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const a=Math.floor(x/S)+i,b=Math.floor(y/S)+j,d=Math.hypot(i,j)/R;if(a>=0&&b>=0&&a<cols&&b<rows&&d<1)heat[b*cols+a]=Math.max(heat[b*cols+a],(1-d*d)*1.15)}};
+const move=e=>{const r=f.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(y>H||y<0){p=null;return}
+if(p){const n=Math.ceil(Math.hypot(x-p[0],y-p[1])/S);for(let i=1;i<=n;i++)stamp(p[0]+(x-p[0])*i/n,p[1]+(y-p[1])*i/n)}else stamp(x,y);p=[x,y]};
+addEventListener('pointermove',move,{passive:true});addEventListener('pointerdown',move,{passive:true});addEventListener('pointerup',()=>p=null);addEventListener('resize',size);
+new IntersectionObserver(e=>on=e[0].isIntersecting).observe(f);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(t){if(on&&t-last>33){last=t;g.clearRect(0,0,w,H);g.textAlign='center';g.textBaseline='middle';g.font='12px ui-monospace,monospace';const T=t/1000;
+for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i;heat[k]*=.94;
+const a=Math.sin(i*.13+T*.35)+Math.sin(j*.17-T*.27)+Math.sin((i+j)*.07+T*.2)+Math.sin((i-j*1.6)*.11);
+const v=Math.max((a-1.2)*.34,heat[k]);if(v<.08)continue;
+g.fillStyle=v>.75?'#f0ecff':'#b29cf0';g.globalAlpha=Math.min(1,.12+v*.85);g.fillText(v>.62?'×':v>.45?'o':v>.25?'+':'–',i*S+6,j*S+6)}}
+if(!still)requestAnimationFrame(draw)}
+size();requestAnimationFrame(draw)})();
+</script><script>
+(async()=>{let id=new URLSearchParams(location.search).get('order');try{id=id||localStorage.getItem('fives-order')}catch{}
+if(!id)return;const box=document.getElementById('paid'),t=document.getElementById('pt');
+for(let n=0;n<15;n++){let d={};try{const r=await fetch('/api/order?id='+encodeURIComponent(id));d=await r.json()}catch{}
+if(d.code){box.hidden=false;t.textContent='Ваш код подписки';document.getElementById('pc').textContent=d.code;try{localStorage.setItem('fives-order',id)}catch{}return}
+if(!location.search.includes('order='))return;box.hidden=false;if(n)t.textContent=d.error||'Платёж ещё обрабатывается. Обновите страницу через пару минут.';await new Promise(f=>setTimeout(f,4000))}})();
+</script></body></html>
