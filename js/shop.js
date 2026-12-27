@@ -12,7 +12,13 @@ const store = { get() { try { return localStorage.getItem('x1ps-order') || local
 // Кнопки «Купить»
 (async () => {
   const buttons = document.querySelectorAll('[data-days]');
-  if (!buttons.length || !(await api('ready')).ready) return;
+  if (!buttons.length) return;
+  const state = await api('ready');
+  if (state.free) {
+    buttons.forEach((b) => { b.textContent = 'Бесплатно до 15 января'; });
+    return;
+  }
+  if (!state.ready) return;
   buttons.forEach((b) => {
     b.disabled = false;
     b.textContent = `Купить за ${b.dataset.price} ₽ →`;

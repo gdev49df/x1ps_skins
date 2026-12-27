@@ -30,3 +30,14 @@
     card.style.setProperty('--y', `${e.clientY - r.top}px`);
   }, { passive: true });
 })();
+
+// Бесплатное время: строчка на главной и в ценах, после 15 января пропадает сама.
+(() => {
+  const head = document.querySelector('header .p[download], header.ph');
+  if (Date.now() >= Date.parse('2027-01-15T00:00:00+05:00') || !/(\/|index|pricing)(\.html)?$/.test(location.pathname)) return;
+  const box = head?.closest('header');
+  if (!box) return;
+  const line = document.createElement('p');
+  line.innerHTML = '<span class="soon">До 15 января всё бесплатно</span>';
+  box.append(line);
+})();
