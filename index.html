@@ -101,7 +101,7 @@ header{padding-top:52px}
 <div class="k"><span class="n">01</span><h3>Поставь Fabric</h3><p><a href="https://fabricmc.net/use/installer/">Fabric</a> для своей версии игры и <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>. Нужна Java 21.</p></div>
 <div class="k"><span class="n">02</span><h3>Добавь мод</h3><p>Положи файл мода в папку mods.</p></div>
 <div class="k"><span class="n">03</span><h3>Нажми правый Shift</h3><p>Выбери, что включить, и играй.</p></div></div></section>
-<section id="price"><h2>Простые <em>цены</em></h2><div class="plans"><div class="k "><h3>Неделя</h3><strong>39 ₽</strong><p>&nbsp;</p><button class="b" disabled>Оплата — скоро</button></div><div class="k "><h3>Месяц</h3><strong>129 ₽</strong><p>&nbsp;</p><button class="b" disabled>Оплата — скоро</button></div><div class="k "><h3>3 месяца</h3><strong>299 ₽</strong><p>≈ 100 ₽ в месяц</p><button class="b" disabled>Оплата — скоро</button></div><div class="k "><h3>Полгода</h3><strong>499 ₽</strong><p>≈ 83 ₽ в месяц</p><button class="b" disabled>Оплата — скоро</button></div><div class="k best"><i>Выгоднее всего</i><h3>Год</h3><strong>799 ₽</strong><p>≈ 67 ₽ в месяц</p><button class="b p" disabled>Оплата — скоро</button></div></div><small>Без подписки можно включить 5 любых скинов. Подписка открывает всё.</small></section>
+<section id="price"><h2>Простые <em>цены</em></h2><div class="plans"><div class="k "><h3>Неделя</h3><strong>39 ₽</strong><p>&nbsp;</p><button class="b" data-days="7" disabled>Оплата — скоро</button></div><div class="k "><h3>Месяц</h3><strong>129 ₽</strong><p>&nbsp;</p><button class="b" data-days="30" disabled>Оплата — скоро</button></div><div class="k "><h3>3 месяца</h3><strong>299 ₽</strong><p>≈ 100 ₽ в месяц</p><button class="b" data-days="90" disabled>Оплата — скоро</button></div><div class="k "><h3>Полгода</h3><strong>499 ₽</strong><p>≈ 83 ₽ в месяц</p><button class="b" data-days="180" disabled>Оплата — скоро</button></div><div class="k best"><i>Выгоднее всего</i><h3>Год</h3><strong>799 ₽</strong><p>≈ 67 ₽ в месяц</p><button class="b p" data-days="365" disabled>Оплата — скоро</button></div></div><small>Без подписки можно включить 5 любых скинов. Подписка открывает всё.</small></section>
 <section id="help"><h2>Нужна <em>помощь?</em></h2>
 <details><summary>Как открыть меню?</summary><p>Нажми правый Shift в игре.</p></details>
 <details><summary>На каких версиях работает?</summary><p>Minecraft 1.21.4 и 1.21.11 с Fabric.</p></details>
@@ -162,4 +162,11 @@ if(!id)return;const box=document.getElementById('paid'),t=document.getElementByI
 for(let n=0;n<15;n++){let d={};try{const r=await fetch('/api/order?id='+encodeURIComponent(id));d=await r.json()}catch{}
 if(d.code){box.hidden=false;t.textContent='Ваш код подписки';document.getElementById('pc').textContent=d.code;try{localStorage.setItem('fives-order',id)}catch{}return}
 if(!location.search.includes('order='))return;box.hidden=false;if(n)t.textContent=d.error||'Платёж ещё обрабатывается. Обновите страницу через пару минут.';await new Promise(f=>setTimeout(f,4000))}})();
+</script><script>
+// Кнопки оплаты включаются, только когда рядом работает воркер с настроенной кассой.
+(async()=>{let r={};try{r=await(await fetch('/api/ready')).json()}catch{}
+if(!r.ready)return;document.querySelectorAll('[data-days]').forEach(b=>{b.disabled=false;b.textContent='Купить';
+b.onclick=async()=>{b.disabled=true;let d={};try{d=await(await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({days:+b.dataset.days})})).json()}catch{}
+if(d.url){try{localStorage.setItem('fives-order',d.order)}catch{}location.href=d.url;return}
+b.disabled=false;alert(d.error||'Платёж не создан, попробуйте позже')}})})();
 </script></body></html>
