@@ -157,3 +157,24 @@ details[open] p{animation:drop .3s ease}@keyframes drop{from{opacity:0;translate
 @media(min-width:900px){.plans{flex-wrap:nowrap}.plans .k{flex-basis:0;min-width:0}}
 .brand .logo{width:66px;height:39px;margin:0;vertical-align:middle}
 body.home h1 em{margin-top:-.22em;line-height:1.05}
+
+/* ---------- вход и регистрация ---------- */
+.auth{margin:auto;width:min(420px,94vw);max-height:94vh;overflow:auto;padding:26px 28px 22px;border:1px solid var(--l);border-radius:22px;color:var(--t);text-align:center;background:radial-gradient(circle at 20% 0,#ffffff14,transparent 45%),radial-gradient(circle at 90% 70%,#b29cf014,transparent 50%),#0e0e13}
+.auth[open]{animation:pop .25s ease}@keyframes pop{from{opacity:0;translate:0 14px}}
+.auth::backdrop{background:#000000b8;backdrop-filter:blur(6px)}
+.auth .logo{width:64px;height:38px;margin:0 0 14px}.auth h3{font-size:22px;line-height:1.3}
+.auth p{color:var(--d);font-size:14px;margin:6px 0 16px}
+.auth button{font-family:O,sans-serif;cursor:pointer}.auth button:disabled{cursor:default}
+.auth .swap{background:none;border:0;border-bottom:1px solid var(--l);color:var(--t);font-weight:600;font-size:14px}
+.auth .x{position:absolute;right:14px;top:12px;background:none;border:0;color:var(--d);font-size:24px}
+.auth label{display:block;text-align:left;font-size:12.5px;color:var(--d);font-weight:600;margin-bottom:10px}
+.auth label span{display:block;position:relative;margin-top:5px}
+.auth input{width:100%;margin:0;text-align:left;border-radius:11px;padding:11px 42px 11px 14px}.auth input:focus{outline:1px solid var(--a)}
+.auth .eye{position:absolute;right:8px;top:50%;translate:0 -50%;background:none;border:0;filter:grayscale(1);opacity:.6}
+.auth form .b,.auth .soc .b{width:100%;margin:6px 0 0;border-radius:11px}
+.auth .err{display:block;margin:0;font-size:13px}
+.auth .or{display:flex;align-items:center;gap:12px;color:var(--d);font-size:12px;margin:14px 0 8px}.auth .or:before,.auth .or:after{content:"";flex:1;border-top:1px solid var(--l)}
+.auth .soc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.auth .soc .b{font-size:13px;padding:11px 6px}
+#account{text-align:center}#account .b{margin-top:14px}#account .info b{user-select:all}
+.acts .in{max-width:140px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){.acts .b{padding:9px 13px;font-size:13px}}

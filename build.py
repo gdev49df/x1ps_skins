@@ -30,7 +30,7 @@ def plans():
 
 for page in PAGES:
     nav = ''.join(f'<a{" class=\"on\"" if p == page else ""} href="{url}">{t}</a>' for p, url, t in NAV)
-    scripts = ''.join(f'<script src="js/{s}.js"></script>' for s in ['background'] + SCRIPTS.get(page, []) + ['anim'])
+    scripts = ''.join(f'<script src="js/{s}.js"></script>' for s in ['background'] + SCRIPTS.get(page, []) + ['auth', 'anim'])
     body = read(f'pages/{page}.html').replace('@LOGO@', logo).replace('@PLANS@', plans())
     foot = ('<footer><div class="foot"><div><b>X1ps skins</b><br>Визуальный мод для Minecraft<br>1.21.4 и 1.21.11</div>'
             '<div><b>Разделы</b><a href="index.html">Главная</a><a href="prices.html">Цены</a><a href="install.html">Установка</a></div>'
@@ -41,4 +41,4 @@ for page in PAGES:
         f'<title>{TITLES[page]}</title><link rel="stylesheet" href="css/site.css"></head>\n'
         f'<body class="{"home" if page == "index" else "inner"}"><canvas></canvas>\n'
         f'<div class="bar"><div><a class="brand" aria-label="X1ps skins" href="index.html">{logo}</a><nav>{nav}</nav>'
-        f'<div class="acts"><a class="in" href="profile.html">Войти</a><a class="b p" href="prices.html">Купить →</a></div></div></div>\n<canvas id="fx"></canvas>\n<main>\n{body}</main>\n{foot}\n{scripts}</body></html>\n')
+        f'<div class="acts"><a class="in" href="profile.html" data-auth="login">Войти</a><a class="b p" href="profile.html" data-auth="register">Регистрация →</a></div></div></div>\n<canvas id="fx"></canvas>\n<main>\n{body}</main>\n{foot}\n{scripts}</body></html>\n')
