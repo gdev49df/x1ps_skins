@@ -53,16 +53,13 @@
   const query = new URLSearchParams(location.search);
   if (query.get('ref')) remember(query.get('ref'));
 
-  // Уже вошли: в шапке фото с ником и кнопка «Скачать».
+  // Уже вошли: в шапке кнопки «Профиль» и «Скачать».
   const me = fetch('/api/me').then((r) => r.json()).catch(() => ({}));
   window.x1ps = { me, show };
   me.then((user) => {
     if (!user.nick) { if (query.get('register')) show('register'); return; }
     const [enter, join] = links;
-    enter.textContent = ''; enter.onclick = null; enter.className = 'chip';
-    const face = document.createElement(user.avatar ? 'img' : 'i');
-    if (user.avatar) { face.src = user.avatar; face.alt = ''; } else face.textContent = user.nick[0].toUpperCase();
-    enter.append(face, user.nick);
+    enter.textContent = 'Профиль'; enter.onclick = null; enter.className = 'b'; enter.removeAttribute('data-auth');
     join.textContent = 'Скачать ↓'; join.href = 'install.html'; join.onclick = null;
   });
 })();

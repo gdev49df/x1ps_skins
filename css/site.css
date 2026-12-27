@@ -181,8 +181,7 @@ body.home h1 em{margin-top:-.22em;line-height:1.05}
 body.home header{padding-top:72px}body.home h1{font-size:clamp(52px,13vw,98px)}
 body.home header p{font-size:clamp(16px,2vw,19px);max-width:720px;margin-top:26px;line-height:1.65}
 /* личный кабинет */
-.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px!important;border:1px solid var(--l);border-radius:99px;background:#ffffff08}
-.chip img,.chip i{width:28px;height:28px;border-radius:50%;object-fit:cover}.chip i,.ava:not(img),.mini:not(img){display:grid;place-items:center;font-style:normal;font-weight:700;background:linear-gradient(135deg,#6f5bb8,#b29cf0);color:#fff}
+.ava:not(img),.mini:not(img){display:grid;place-items:center;font-style:normal;font-weight:700;background:linear-gradient(135deg,#6f5bb8,#b29cf0);color:#fff}
 #me{max-width:1200px;margin:24px auto 90px;padding:0 20px}
 .banner{position:relative;min-height:260px;border:1px solid var(--l);border-radius:26px;display:flex;align-items:flex-end;padding:28px;background:radial-gradient(70% 90% at 20% 0,#6f5bb866,transparent),radial-gradient(50% 80% at 90% 10%,#3b4a8a55,transparent),#0d0c13;background-size:cover;background-position:center}
 .banner .swapb{position:absolute;right:16px;top:16px;font-size:13px;padding:9px 14px}
@@ -214,9 +213,9 @@ body.home header p{font-size:clamp(16px,2vw,19px);max-width:720px;margin-top:26p
 .brand,.acts,.brand~nav,header+nav{animation:fall .6s cubic-bezier(.2,.75,.25,1) backwards}.acts{animation-delay:.12s}
 @keyframes fall{from{opacity:0;translate:0 -16px}}
 @keyframes rise{from{opacity:0;translate:0 22px;filter:blur(5px)}}
-.b,nav a,.ptabs button,.chip,footer a,.more,.brand{transition:translate .25s,scale .15s,filter .25s,color .25s,background-color .25s,border-color .25s}
-.b:not(:disabled):hover{translate:0 -2px;filter:brightness(1.1)}.b:not(:disabled):active,.ptabs button:active,.chip:active{scale:.96}
-nav a:hover,footer a:hover,.ptabs button:hover,.chip:hover,.brand:hover{translate:0 -1px}
+.b,nav a,.ptabs button,footer a,.more,.brand{transition:translate .25s,scale .15s,filter .25s,color .25s,background-color .25s,border-color .25s}
+.b:not(:disabled):hover{translate:0 -2px;filter:brightness(1.1)}.b:not(:disabled):active,.ptabs button:active{scale:.96}
+nav a:hover,footer a:hover,.ptabs button:hover,.brand:hover{translate:0 -1px}
 .k,.box,.links a,#me .card,#me .item,.faq details,#guest .panel{transition:translate .3s,border-color .3s,box-shadow .3s}
 .k:hover,.box:hover,.links a:hover,#me .card:hover,.faq details:hover{translate:0 -4px;border-color:#b29cf066;box-shadow:0 14px 40px #0006}
 #me .item:hover{translate:4px 0;border-color:#b29cf066}
