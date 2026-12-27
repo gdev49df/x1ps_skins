@@ -124,7 +124,7 @@
     view: ['Обзор', () => [head('Обзор', 'Твой аккаунт в цифрах.'), el('div', 'stats',
       wide(stat('Доступ', until() ? 'Подписка' : 'Free')), stat('Действует до', until() ? date(until()) : '—'),
       stat('Компьютеры', data.codes.reduce((n, c) => n + c.devices, 0) || 'Не привязаны'), stat('Конфиги', data.configs.length),
-      stat('Друзья', data.friends.length), stat('Приглашены', data.invited), stat('Ключи', data.codes.length), stat('Почта', data.email))]],
+      stat('Друзья', data.friends.length), stat('Приглашены', data.invited), stat('Ключи', data.codes.length))]],
     access: ['Доступ', () => [head('Доступ', 'Твой план и активация ключей.'), el('div', 'two',
       card(el('h3', '', 'Текущий план'), el('b', 'big', until() ? 'X1ps skins Universe' : 'X1ps skins Free'),
         el('p', '', until() ? `Все функции открыты до ${date(until())}.` : 'Ключ Universe откроет все функции мода.'),
