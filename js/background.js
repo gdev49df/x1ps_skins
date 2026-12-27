@@ -22,15 +22,20 @@ if(c.width!=w||c.height!=H){c.width=w;c.height=H;gl.viewport(0,0,w,H)}gl.uniform
 requestAnimationFrame(draw)}})();
 (()=>{const f=document.getElementById('fx'),g=f.getContext('2d'),S=13;let w,H,cols,rows,heat,on=true,last=0,p=null;
 const size=()=>{w=f.clientWidth;H=f.clientHeight;const k=Math.min(devicePixelRatio||1,2);f.width=w*k;f.height=H*k;g.setTransform(k,0,0,k,0,0);cols=Math.ceil(w/S);rows=Math.ceil(H/S);heat=new Float32Array(cols*rows)};
-const stamp=(x,y)=>{const R=7;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const a=Math.floor(x/S)+i,b=Math.floor(y/S)+j,d=Math.hypot(i,j)/R;if(a>=0&&b>=0&&a<cols&&b<rows&&d<1)heat[b*cols+a]=Math.max(heat[b*cols+a],(1-d*d)*1.15)}};
+// Пятно неровное: радиус свой в каждую сторону, меняется со временем и от места к месту, края рваные.
+const blot=(x,y,power)=>{const T=performance.now()/1000,R=7,a0=Math.floor(x/S),b0=Math.floor(y/S),q=x/97+y/131;
+for(let j=-12;j<=12;j++)for(let i=-12;i<=12;i++){const a=a0+i,b=b0+j;if(a<0||b<0||a>=cols||b>=rows)continue;
+const u=Math.atan2(j,i),r=R*(1+.34*Math.sin(2*u+q*2.1+T*.7)+.27*Math.sin(3*u-q*3.3-T*1.1)+.18*Math.sin(5*u+q*5+T*1.6)),d=Math.hypot(i,j)/r;
+if(d>=1)continue;const n=Math.sin(a*12.9898+b*78.233)*43758.5453,grain=.55+.6*(n-Math.floor(n))+.12*Math.sin(a*1.7+b*2.3+T*2);
+heat[b*cols+a]=Math.max(heat[b*cols+a],(1-d*d)*power*grain)}};
+const stamp=(x,y)=>blot(x,y,1.1);
 const move=e=>{const r=f.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(y>H||y<0){p=null;return}
 if(p){const n=Math.ceil(Math.hypot(x-p[0],y-p[1])/S);for(let i=1;i<=n;i++)stamp(p[0]+(x-p[0])*i/n,p[1]+(y-p[1])*i/n)}else stamp(x,y);p=[x,y]};
 addEventListener('pointermove',move,{passive:true});addEventListener('pointerdown',move,{passive:true});addEventListener('pointerup',e=>{if(e.pointerType!='mouse')p=null});addEventListener('pointercancel',()=>p=null);document.documentElement.addEventListener('pointerleave',()=>p=null);addEventListener('resize',size);
 new IntersectionObserver(e=>on=e[0].isIntersecting).observe(f);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Пока курсор стоит, пятно остаётся и чуть «дышит»: центр плавает, края меняются.
-const hold=T=>{const x=p[0]+Math.sin(T*1.3)*11+Math.sin(T*.6)*6,y=p[1]+Math.cos(T*1.1)*9,R=7,a0=Math.floor(x/S),b0=Math.floor(y/S);
-for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const a=a0+i,b=b0+j,d=Math.hypot(i,j)/R;if(a>=0&&b>=0&&a<cols&&b<rows&&d<1){const v=(1-d*d)*.55*(.8+.2*Math.sin(a*1.7+b*2.3+T*2));heat[b*cols+a]=Math.max(heat[b*cols+a],v)}}};
+const hold=T=>blot(p[0]+Math.sin(T*1.3)*11+Math.sin(T*.6)*6,p[1]+Math.cos(T*1.1)*9,.58);
 function draw(t){if(on&&t-last>33){last=t;g.clearRect(0,0,w,H);g.textAlign='center';g.textBaseline='middle';g.font='12px ui-monospace,monospace';const T=t/1000;
 for(let k=0;k<heat.length;k++)heat[k]*=.94;if(p)hold(T);
 for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i;
