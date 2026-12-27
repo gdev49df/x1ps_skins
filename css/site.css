@@ -178,5 +178,33 @@ body.home h1 em{margin-top:-.22em;line-height:1.05}
 #account{text-align:center}#account .b{margin-top:14px}#account .info b{user-select:all}
 .acts .in{max-width:140px;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:420px){.acts .b{padding:9px 13px;font-size:13px}}
-body.home header{padding-top:72px}body.home h1{font-size:clamp(58px,15vw,116px)}
-body.home header p{font-size:clamp(17px,2.2vw,21px);max-width:720px;margin-top:26px;line-height:1.65}
+body.home header{padding-top:72px}body.home h1{font-size:clamp(52px,13vw,98px)}
+body.home header p{font-size:clamp(16px,2vw,19px);max-width:720px;margin-top:26px;line-height:1.65}
+/* личный кабинет */
+.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px!important;border:1px solid var(--l);border-radius:99px;background:#ffffff08}
+.chip img,.chip i{width:28px;height:28px;border-radius:50%;object-fit:cover}.chip i,.ava:not(img),.mini:not(img){display:grid;place-items:center;font-style:normal;font-weight:700;background:linear-gradient(135deg,#6f5bb8,#b29cf0);color:#fff}
+#me{max-width:1200px;margin:24px auto 90px;padding:0 20px}
+.banner{position:relative;min-height:260px;border:1px solid var(--l);border-radius:26px;display:flex;align-items:flex-end;padding:28px;background:radial-gradient(70% 90% at 20% 0,#6f5bb866,transparent),radial-gradient(50% 80% at 90% 10%,#3b4a8a55,transparent),#0d0c13;background-size:cover;background-position:center}
+.banner .swapb{position:absolute;right:16px;top:16px;font-size:13px;padding:9px 14px}
+.who{display:flex;gap:22px;align-items:center;flex-wrap:wrap;text-align:left}.who h1{font-size:38px;margin:0;line-height:1.15}
+.ava{width:112px;height:112px;border-radius:20px;object-fit:cover;font-size:44px!important}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tags span{border:1px solid var(--l);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:600}.tags .green{color:#8fe0a8;border-color:#8fe0a855}
+.txt{background:none;border:0;color:var(--a);font:600 13px O,sans-serif;cursor:pointer;padding:0}
+.ptabs{display:flex;gap:4px;width:fit-content;max-width:100%;overflow-x:auto;margin:22px auto 8px;padding:6px;border:1px solid var(--l);border-radius:16px;background:#0d0c13cc}
+.ptabs button{background:none;border:0;border-radius:11px;color:var(--t);font:600 14px O,sans-serif;padding:11px 18px;cursor:pointer;white-space:nowrap}.ptabs .on{background:#ffffff12;box-shadow:inset 0 -2px var(--a)}.ptabs .out{color:#ff9aa8}
+#me .err{display:block;text-align:center;min-height:20px;margin:0}
+.sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:14px 0}.sh h2{margin:0;font-size:36px}.sh p{margin:0;color:var(--d);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+#me .card{border:1px solid var(--l);border-radius:18px;background:#ffffff06;padding:20px;text-align:left;min-width:0}
+#me .card h3{margin:14px 0 10px;font-size:16px}#me .card>h3:first-child{margin-top:0}#me .card p{color:var(--d);font-size:14px;margin:8px 0}
+#me .stat small{display:block;color:var(--d);font-size:12px}#me .stat b{display:block;font-size:19px;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.big{display:block;font-size:26px}.count{font-style:normal;font-size:12px;background:#ffffff12;border-radius:99px;padding:2px 9px}
+.none{border:1px dashed var(--l);border-radius:12px;padding:16px;color:var(--d);font-size:13.5px;text-align:center}
+#me .row{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}#me .row input,#me .row code{flex:1;min-width:180px;margin:0;text-align:left;border-radius:12px}
+#me .row code{border:1px solid var(--l);padding:12px 14px;font-size:13px;overflow-wrap:anywhere}
+.list{display:grid;gap:8px}.item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--l);border-radius:12px;padding:10px 12px;font-size:14px}.item span{color:var(--d);font-size:13px}.item .acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+#me .item .b{font-size:12px;padding:7px 11px;margin:0;width:auto}#me .card>.b,#me .card>a.b{display:inline-block;margin:8px 0 0;width:auto}
+.mini{width:30px;height:30px;border-radius:50%;object-fit:cover}
+#guest .panel .b{margin-top:10px}
+#guest{padding-top:48px}.count{display:inline-block;font-weight:600;margin-left:4px}

@@ -1,4 +1,4 @@
-// Оплата, код после покупки и проверка кода. Всё работает только рядом с воркером.
+// Оплата, код после покупки. Всё работает только рядом с воркером.
 const api = async (path, body) => {
   try {
     const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
@@ -39,7 +39,6 @@ const store = { get() { try { return localStorage.getItem('x1ps-order') || local
       box.hidden = false;
       byId('pt').textContent = 'Ваш код подписки';
       byId('pc').textContent = d.code;
-      byId('key').value = d.code;
       store.set(id);
       return;
     }
@@ -49,26 +48,3 @@ const store = { get() { try { return localStorage.getItem('x1ps-order') || local
     await new Promise((done) => setTimeout(done, 4000));
   }
 })();
-
-// Проверка кода
-byId('check')?.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const out = byId('result'), code = byId('key').value.trim().toUpperCase();
-  out.textContent = 'Проверяю…';
-  const d = await api('info', { code });
-  out.textContent = '';
-  if (!d.status) {
-    const p = document.createElement('p');
-    p.className = 'err';
-    p.textContent = d.error || 'Сервер не отвечает, попробуйте позже';
-    out.append(p);
-    return;
-  }
-  const rows = [['Статус', d.status]];
-  if (d.until) rows.push(['Действует до', new Date(d.until).toLocaleDateString('ru-RU')]);
-  rows.push(['Срок, дней', d.days], ['Компьютеров', `${d.devices} из ${d.limit}`]);
-  for (const [name, value] of rows) {
-    const row = document.createElement('div'), a = document.createElement('span'), b = document.createElement('b');
-    a.textContent = name; b.textContent = value; row.append(a, b); out.append(row);
-  }
-});

@@ -8,6 +8,9 @@
   document.body.append(box);
   let mode = 'register';
 
+  function remember(ref) { try { localStorage.setItem('x1ps-ref', ref); } catch { /* приватный режим */ } }
+  function recall() { try { return localStorage.getItem('x1ps-ref') || ''; } catch { return ''; } }
+
   function draw() {
     const reg = mode === 'register';
     box.innerHTML = `<button class="x" aria-label="Закрыть">×</button>${logo}
@@ -29,11 +32,12 @@
       const data = Object.fromEntries(new FormData(form));
       if (reg && data.password !== data.again) { out.textContent = 'Пароли не совпадают'; return; }
       delete data.again;
+      if (reg) data.ref = recall();
       send.disabled = true; out.textContent = '';
       try {
         const r = await fetch('/api/' + mode, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
         const d = await r.json();
-        if (d.nick) { location.href = 'profile.html'; return; }
+        if (d.nick) { if (location.pathname.startsWith('/profile')) location.reload(); else location.href = 'profile.html'; return; }
         out.textContent = d.error || 'Не получилось, попробуйте позже';
       } catch { out.textContent = 'Сервер не отвечает, попробуйте позже'; }
       send.disabled = false;
@@ -45,32 +49,20 @@
   links.forEach((a) => { a.onclick = (e) => { e.preventDefault(); show(a.dataset.auth); }; });
   box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
 
-  // Уже вошли: в шапке ник, на странице профиля аккаунт и покупки.
-  (async () => {
-    let me = {};
-    try { me = await (await fetch('/api/me')).json(); } catch { /* без воркера остаёмся гостем */ }
-    const panel = document.getElementById('account');
-    if (!me.nick) {
-      if (panel) { panel.hidden = false; panel.querySelector('button').onclick = () => show('login'); }
-      return;
-    }
+  // Ссылка друга: /?register=1&ref=…
+  const query = new URLSearchParams(location.search);
+  if (query.get('ref')) remember(query.get('ref'));
+
+  // Уже вошли: в шапке фото с ником и кнопка «Скачать».
+  const me = fetch('/api/me').then((r) => r.json()).catch(() => ({}));
+  window.x1ps = { me, show };
+  me.then((user) => {
+    if (!user.nick) { if (query.get('register')) show('register'); return; }
     const [enter, join] = links;
-    enter.textContent = me.nick; enter.onclick = null;
-    join.textContent = 'Купить →'; join.href = 'pricing.html'; join.onclick = null;
-    if (!panel) return;
-    panel.textContent = '';
-    const add = (tag, text, cls) => { const el = document.createElement(tag); el.textContent = text; if (cls) el.className = cls; panel.append(el); return el; };
-    add('h3', me.nick); add('small', me.email);
-    const list = add('div', '', 'info');
-    for (const c of me.codes || []) {
-      const row = document.createElement('div'), code = document.createElement('b'), status = document.createElement('span');
-      code.textContent = c.code; status.textContent = c.status; row.append(code, status); list.append(row);
-    }
-    if (!list.children.length) add('small', 'Покупок пока нет.');
-    add('button', 'Выйти', 'b').onclick = async () => {
-      await fetch('/api/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-      location.reload();
-    };
-    panel.hidden = false;
-  })();
+    enter.textContent = ''; enter.onclick = null; enter.className = 'chip';
+    const face = document.createElement(user.avatar ? 'img' : 'i');
+    if (user.avatar) { face.src = user.avatar; face.alt = ''; } else face.textContent = user.nick[0].toUpperCase();
+    enter.append(face, user.nick);
+    join.textContent = 'Скачать ↓'; join.href = 'install.html'; join.onclick = null;
+  });
 })();
