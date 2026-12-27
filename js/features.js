@@ -1,4 +1,4 @@
-// Картинки на карточках «Всё, что нужно»: берутся из тех же данных, что и демо-меню.
+// Картинки на карточках «Всё, что нужно»: берутся из pics-data.js.
 for (const box of document.querySelectorAll('[data-pics]')) {
   const groups = box.dataset.pics.split(',').map((k) => D[k]), n = Number(box.dataset.n);
   // По очереди из каждой группы, чтобы на карточке были обе.

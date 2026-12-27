@@ -2,7 +2,7 @@
 (() => {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window)) return;
   const ease = 'cubic-bezier(.2,.75,.25,1)';
-  const items = document.querySelectorAll('header > :not([hidden]), .menu, .matte, h2:not(.box h2), .sub, .k, .box, .faq details, .links > *, .steps li, .panel, main section > .b');
+  const items = document.querySelectorAll('header > :not([hidden]), h2:not(.box h2), .sub, .k, .box, .faq details, .links > *, .steps li, .panel, main section > .b');
   const show = new IntersectionObserver((entries) => {
     let n = 0;
     for (const { target, isIntersecting } of entries) {
