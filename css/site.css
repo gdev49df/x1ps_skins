@@ -155,3 +155,5 @@ details[open] p{animation:drop .3s ease}@keyframes drop{from{opacity:0;translate
 .two .box>p{color:var(--d);font-size:14px}.box .steps li:last-child{padding-bottom:0}.box .tbl tr:last-child td{border-bottom:0}.box.wide{max-width:800px;margin:0 auto;padding:8px 20px}
 .ph p,.sub{text-shadow:0 1px 12px #060609}
 @media(min-width:900px){.plans{flex-wrap:nowrap}.plans .k{flex-basis:0;min-width:0}}
+.brand .logo{width:66px;height:39px;margin:0;vertical-align:middle}
+body.home h1 em{margin-top:-.22em;line-height:1.05}

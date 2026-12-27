@@ -40,5 +40,5 @@ for page in PAGES:
         f'<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
         f'<title>{TITLES[page]}</title><link rel="stylesheet" href="css/site.css"></head>\n'
         f'<body class="{"home" if page == "index" else "inner"}"><canvas></canvas>\n'
-        f'<div class="bar"><div><a class="brand" href="index.html">{logo}X1ps skins</a><nav>{nav}</nav>'
+        f'<div class="bar"><div><a class="brand" aria-label="X1ps skins" href="index.html">{logo}</a><nav>{nav}</nav>'
         f'<div class="acts"><a class="in" href="profile.html">Войти</a><a class="b p" href="prices.html">Купить →</a></div></div></div>\n<canvas id="fx"></canvas>\n<main>\n{body}</main>\n{foot}\n{scripts}</body></html>\n')
