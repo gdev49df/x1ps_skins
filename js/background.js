@@ -25,11 +25,15 @@ const size=()=>{w=f.clientWidth;H=f.clientHeight;const k=Math.min(devicePixelRat
 const stamp=(x,y)=>{const R=7;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const a=Math.floor(x/S)+i,b=Math.floor(y/S)+j,d=Math.hypot(i,j)/R;if(a>=0&&b>=0&&a<cols&&b<rows&&d<1)heat[b*cols+a]=Math.max(heat[b*cols+a],(1-d*d)*1.15)}};
 const move=e=>{const r=f.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(y>H||y<0){p=null;return}
 if(p){const n=Math.ceil(Math.hypot(x-p[0],y-p[1])/S);for(let i=1;i<=n;i++)stamp(p[0]+(x-p[0])*i/n,p[1]+(y-p[1])*i/n)}else stamp(x,y);p=[x,y]};
-addEventListener('pointermove',move,{passive:true});addEventListener('pointerdown',move,{passive:true});addEventListener('pointerup',()=>p=null);addEventListener('resize',size);
+addEventListener('pointermove',move,{passive:true});addEventListener('pointerdown',move,{passive:true});addEventListener('pointerup',e=>{if(e.pointerType!='mouse')p=null});addEventListener('pointercancel',()=>p=null);document.documentElement.addEventListener('pointerleave',()=>p=null);addEventListener('resize',size);
 new IntersectionObserver(e=>on=e[0].isIntersecting).observe(f);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Пока курсор стоит, пятно остаётся и чуть «дышит»: центр плавает, края меняются.
+const hold=T=>{const x=p[0]+Math.sin(T*1.3)*11+Math.sin(T*.6)*6,y=p[1]+Math.cos(T*1.1)*9,R=7,a0=Math.floor(x/S),b0=Math.floor(y/S);
+for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const a=a0+i,b=b0+j,d=Math.hypot(i,j)/R;if(a>=0&&b>=0&&a<cols&&b<rows&&d<1){const v=(1-d*d)*.55*(.8+.2*Math.sin(a*1.7+b*2.3+T*2));heat[b*cols+a]=Math.max(heat[b*cols+a],v)}}};
 function draw(t){if(on&&t-last>33){last=t;g.clearRect(0,0,w,H);g.textAlign='center';g.textBaseline='middle';g.font='12px ui-monospace,monospace';const T=t/1000;
-for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i;heat[k]*=.94;
+for(let k=0;k<heat.length;k++)heat[k]*=.94;if(p)hold(T);
+for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i;
 const a=Math.sin(i*.13+T*.35)+Math.sin(j*.17-T*.27)+Math.sin((i+j)*.07+T*.2)+Math.sin((i-j*1.6)*.11);
 const v=Math.max((a-1.2)*.34,heat[k]);if(v<.08)continue;
 g.fillStyle=v>.75?'#f0ecff':'#b29cf0';g.globalAlpha=Math.min(1,.12+v*.85);g.fillText(v>.62?'×':v>.45?'o':v>.25?'+':'–',i*S+6,j*S+6)}}
