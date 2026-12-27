@@ -55,6 +55,7 @@
   const card = (...kids) => el('div', 'card', ...kids);
   const empty = (text) => el('div', 'none', text);
   const stat = (name, value) => el('div', 'card stat', el('small', '', name), el('b', '', String(value)));
+  const wide = (e) => { e.classList.add('wide'); return e; };
   const form = (hint, label, max, run) => {
     const input = el('input'); input.placeholder = hint; input.maxLength = max; input.required = true; input.autocomplete = 'off';
     const f = el('form', 'row', input, el('button', 'b p', label));
@@ -71,7 +72,7 @@
 
   const TABS = {
     view: ['Обзор', () => [head('Обзор', 'Твой аккаунт в цифрах.'), el('div', 'stats',
-      stat('Доступ', until() ? 'Подписка' : 'Free'), stat('Действует до', until() ? date(until()) : '—'),
+      wide(stat('Доступ', until() ? 'Подписка' : 'Free')), stat('Действует до', until() ? date(until()) : '—'),
       stat('Компьютеры', data.codes.reduce((n, c) => n + c.devices, 0) || 'Не привязаны'), stat('Конфиги', data.configs.length),
       stat('Друзья', data.friends.length), stat('Приглашены', data.invited), stat('Ключи', data.codes.length), stat('Почта', data.email))]],
     access: ['Доступ', () => [head('Доступ', 'Твой план и активация ключей.'), el('div', 'two',
@@ -83,7 +84,7 @@
         link('Купить или продлить →', 'pricing.html', 'b'),
         ...list('Мои ключи', data.codes.map((c) => el('div', 'item', el('b', '', c.code),
           el('span', '', c.status === 'Активен' ? `до ${date(c.until)}` : `${c.status} · ${c.days} дн.`), el('span', 'acts', copy(c.code)))), 'Ключей пока нет.')))]],
-    friends: ['Друзья', () => [head('Друзья', 'Добавляй по нику и принимай заявки.'), el('div', 'two',
+    friends: ['Друзья', () => [head('Друзья', 'Добавляй по нику и принимай заявки.'), el('div', 'two eq',
       card(form('Ник друга', 'Добавить', 16, (nick) => send('friend', { nick })),
         ...list('Твои друзья', data.friends.map((p) => person(p, button('Удалить', () => send('unfriend', { nick: p.nick })))), 'Добавь друга по нику.')),
       card(...list('Входящие заявки', data.incoming.map((p) => person(p, button('Принять', () => send('friend', { nick: p.nick }), 'b p'),
@@ -102,20 +103,30 @@
         'Пока пусто. Поделись конфигом в моде, и он появится здесь, если ключ этого компьютера добавлен в аккаунт.'))]],
   };
 
+  // Маленькое окно: выйти случайно нельзя.
+  function leave() {
+    const box = el('dialog', 'ask', el('h3', '', 'Выйти из аккаунта?'), el('p', '', 'Чтобы вернуться, нужно войти снова.'));
+    box.append(el('div', 'row', button('Отмена', () => box.close()), button('Выйти', async (b) => {
+      b.disabled = true;
+      await fetch('/api/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      location.reload();
+    }, 'b p')));
+    box.onclose = () => box.remove();
+    box.onclick = (e) => { if (e.target === box) box.close(); };
+    document.body.append(box); box.showModal();
+  }
+
   function draw() {
     if (!TABS[tab]) tab = 'view';
-    const banner = el('div', 'banner', button('Сменить баннер', () => pick('banner', 1200, 320), 'b swapb'),
-      el('div', 'who', face(data, 'ava'), el('div', '', el('h1', '', data.nick),
+    const banner = el('div', 'banner', button('Сменить баннер', () => pick('banner', 1200, 320), 'b swapb'));
+    const who = el('div', 'who', face(data, 'ava'), el('div', '', el('h1', '', data.nick),
         el('div', 'tags', el('span', '', 'Пользователь'), el('span', '', data.tag), el('span', 'green', 'Аккаунт X1ps')),
-        el('small', '', 'В X1ps с ', el('b', '', date(data.created)), ' · ', button('Изменить фото', () => pick('avatar', 128, 128), 'txt')))));
-    if (data.banner) { banner.style.backgroundImage = `linear-gradient(#0a090f33,#0a090fd9),url(${data.banner})`; }
+        el('small', '', 'В X1ps с ', el('b', '', date(data.created)), ' · ', button('Изменить фото', () => pick('avatar', 128, 128), 'txt'))));
+    if (data.banner) { banner.style.backgroundImage = `linear-gradient(transparent 55%,#0a090f66),url(${data.banner})`; }
     const bar = el('nav', 'ptabs', ...Object.entries(TABS).map(([id, [name]]) =>
       button(name, () => { tab = id; note = ''; history.replaceState(null, '', '#' + id); draw(); }, id === tab ? 'on' : '')),
-      button('Выйти', async () => {
-        await fetch('/api/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-        location.reload();
-      }, 'out'));
-    root.replaceChildren(banner, bar, el('output', 'err', note), ...TABS[tab][1]());
+      button('Выйти', leave, 'out'));
+    root.replaceChildren(banner, who, bar, el('output', 'err', note), ...TABS[tab][1]());
     if (shown !== tab) appear();
     shown = tab;
   }
