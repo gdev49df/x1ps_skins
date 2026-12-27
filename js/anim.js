@@ -39,5 +39,6 @@
   if (!box) return;
   const line = document.createElement('p');
   line.innerHTML = '<span class="soon">До 15 января всё бесплатно</span>';
-  box.append(line);
+  line.style.cssText = 'max-width:none;margin:0 0 18px;text-align:center';
+  box.querySelector('h1').before(line);
 })();
