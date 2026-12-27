@@ -5,7 +5,22 @@
   const button = (text, run, cls = 'b') => { const b = el('button', cls, text); b.type = 'button'; b.onclick = () => run(b); return b; };
   const link = (text, href, cls) => { const a = el('a', cls, text); a.href = href; return a; };
   const date = (ms) => new Date(ms).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
-  let data = null, tab = location.hash.slice(1) || 'view', note = '';
+  let data = null, tab = location.hash.slice(1) || 'view', note = '', shown = null;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Блоки вкладки выезжают по очереди, числа добегают до значения.
+  function appear() {
+    if (still) return;
+    root.querySelectorAll('.sh, .card, .item, .none').forEach((e, i) => e.animate(
+      [{ opacity: 0, translate: '0 24px', filter: 'blur(5px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }],
+      { duration: 520, delay: Math.min(i, 10) * 60, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' }));
+    root.querySelectorAll('.stat b').forEach((b) => {
+      const end = Number(b.textContent);
+      if (!Number.isInteger(end) || end < 1) return;
+      const from = performance.now();
+      const step = (now) => { const k = Math.min(1, (now - from) / 800); b.textContent = Math.round(end * k); if (k < 1) requestAnimationFrame(step); };
+      b.textContent = 0; requestAnimationFrame(step);
+    });
+  }
 
   async function send(action, body) {
     note = '';
@@ -101,6 +116,10 @@
         location.reload();
       }, 'out'));
     root.replaceChildren(banner, bar, el('output', 'err', note), ...TABS[tab][1]());
+    // Шапка профиля анимируется один раз, содержимое — при смене вкладки.
+    if (shown) { banner.style.animation = 'none'; bar.style.animation = 'none'; root.querySelectorAll('.ava, .tags span').forEach((e) => { e.style.animation = 'none'; }); }
+    if (shown !== tab) appear();
+    shown = tab;
   }
 
   document.querySelectorAll('[data-open]').forEach((b) => { b.onclick = () => window.x1ps.show(b.dataset.open); });

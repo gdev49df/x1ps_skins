@@ -208,3 +208,29 @@ body.home header p{font-size:clamp(16px,2vw,19px);max-width:720px;margin-top:26p
 .mini{width:30px;height:30px;border-radius:50%;object-fit:cover}
 #guest .panel .b{margin-top:10px}
 #guest{padding-top:48px}.count{display:inline-block;font-weight:600;margin-left:4px}
+/* анимации везде */
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+.brand,.acts,.brand~nav,header+nav{animation:fall .6s cubic-bezier(.2,.75,.25,1) backwards}.acts{animation-delay:.12s}
+@keyframes fall{from{opacity:0;translate:0 -16px}}
+@keyframes rise{from{opacity:0;translate:0 22px;filter:blur(5px)}}
+.b,nav a,.ptabs button,.chip,footer a,.more,.brand{transition:translate .25s,scale .15s,filter .25s,color .25s,background-color .25s,border-color .25s}
+.b:not(:disabled):hover{translate:0 -2px;filter:brightness(1.1)}.b:not(:disabled):active,.ptabs button:active,.chip:active{scale:.96}
+nav a:hover,footer a:hover,.ptabs button:hover,.chip:hover,.brand:hover{translate:0 -1px}
+.k,.box,.links a,#me .card,#me .item,.faq details,#guest .panel{transition:translate .3s,border-color .3s,box-shadow .3s}
+.k:hover,.box:hover,.links a:hover,#me .card:hover,.faq details:hover{translate:0 -4px;border-color:#b29cf066;box-shadow:0 14px 40px #0006}
+#me .item:hover{translate:4px 0;border-color:#b29cf066}
+.links a i{transition:translate .25s}.links a:hover i{translate:5px 0}
+.banner{animation:rise .7s backwards,drift 12s ease-in-out .7s infinite alternate}@keyframes drift{to{box-shadow:inset 120px 40px 120px #6f5bb833}}
+.ava{animation:zoom .6s .25s cubic-bezier(.2,1.4,.4,1) backwards,halo 3.5s ease-in-out infinite}@keyframes zoom{from{opacity:0;scale:.6}}@keyframes halo{50%{box-shadow:0 0 32px #b29cf077}}
+.tags span{animation:zoom .4s backwards}.tags span:nth-child(1){animation-delay:.35s}.tags span:nth-child(2){animation-delay:.43s}.tags span:nth-child(3){animation-delay:.51s}
+.ptabs{animation:rise .6s .2s backwards}
+.none{animation:breathe 3s ease-in-out infinite}@keyframes breathe{50%{border-color:#b29cf055}}
+.auth[open]::backdrop{animation:dim .3s ease}@keyframes dim{from{opacity:0}}
+.auth[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
+.auth form>*,.auth .or,.auth .soc{animation:rise .45s backwards}.auth form>:nth-child(2){animation-delay:.05s}.auth form>:nth-child(3){animation-delay:.1s}.auth form>:nth-child(4){animation-delay:.15s}.auth form>:nth-child(5){animation-delay:.2s}.auth form>:nth-child(6){animation-delay:.25s}.auth .or,.auth .soc{animation-delay:.3s}
+.auth input,#me input{transition:border-color .25s,box-shadow .25s}.auth input:focus,#me input:focus{box-shadow:0 0 0 4px #b29cf033}
+.auth .x{transition:rotate .25s}.auth .x:hover{rotate:90deg}
+.auth .err:not(:empty),#me .err:not(:empty){animation:shake .4s}@keyframes shake{25%{translate:-7px 0}75%{translate:7px 0}}
+#pc:not(:empty){animation:zoom .6s cubic-bezier(.2,1.4,.4,1)}
+}
