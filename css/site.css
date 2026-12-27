@@ -189,6 +189,8 @@ body.home header p{font-size:clamp(16px,2vw,19px);max-width:720px;margin-top:26p
 #me .row{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}#me .row input,#me .row code{flex:1;min-width:180px;margin:0;text-align:left;border-radius:12px}
 #me .row code{border:1px solid var(--l);padding:12px 14px;font-size:13px;overflow-wrap:anywhere}
 .list{display:grid;gap:8px}.item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--l);border-radius:12px;padding:10px 12px;font-size:14px}.item span{color:var(--d);font-size:13px}.item .acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+#me .item .nm{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.35}#me .item .nm small{color:var(--d);font-size:12px}#me .item .nm small.on{color:#7ee2a0}
+dialog.talk{width:min(460px,94vw);text-align:left}.talk .row{display:flex;gap:8px;align-items:center;justify-content:space-between}.talk .log{height:min(340px,48vh);overflow:auto;display:flex;flex-direction:column;gap:6px;margin:10px 0}.talk .msg{align-self:flex-start;max-width:80%;padding:8px 12px;border-radius:10px;border:1px solid var(--l);background:#ffffff08;overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}.talk .msg.mine{align-self:flex-end;border-color:#b29cf080;background:#b29cf026}.talk input{flex:1;min-width:0;margin:0}.talk .row .b{width:auto;margin:0;flex:none}.talk input{text-align:left}
 #me .item .b{font-size:12px;padding:7px 11px;margin:0;width:auto}#me .card>.b,#me .card>a.b{display:inline-block;margin:8px 0 0;width:auto}
 .mini{width:30px;height:30px;border-radius:50%;object-fit:cover}
 #guest .panel .b{margin-top:10px}

@@ -68,6 +68,45 @@
   const until = () => Math.max(0, ...data.codes.filter((c) => c.status === 'Активен').map((c) => c.until));
 
   const person = (p, ...buttons) => el('div', 'item', face(p, 'mini'), el('b', '', p.nick), el('span', 'acts', ...buttons));
+  // Где сейчас друг и сколько от него новых сообщений.
+  const where = (p) => el('small', p.online ? 'on' : '', p.online ? (p.server ? 'Играет на ' + p.server : 'В сети') : 'Не в сети');
+  const pal = (p) => el('div', 'item', face(p, 'mini'), el('span', 'nm', el('b', '', p.nick), where(p)),
+    el('span', 'acts', p.server ? button('Скопировать адрес', (b) => { navigator.clipboard.writeText(p.server).then(() => { b.textContent = 'Скопировано'; }, () => {}); }) : null,
+      button(p.unread ? `Написать · ${p.unread}` : 'Написать', () => talk(p), p.unread ? 'b p' : 'b'),
+      button('Удалить', () => { if (confirm(`Удалить ${p.nick} из друзей?`)) send('unfriend', { nick: p.nick }); })));
+
+  // Окно переписки: новые сообщения подтягиваются раз в несколько секунд.
+  function talk(p) {
+    const log = el('div', 'log'), input = el('input'), err = el('output', 'err'), box = el('dialog', 'ask talk');
+    let last = -1, timer;
+    input.placeholder = 'Сообщение'; input.maxLength = 300; input.autocomplete = 'off';
+    const show = (d) => {
+      if (!d.messages) { err.textContent = d.error || 'Не получилось'; return; }
+      p.unread = 0; err.textContent = '';
+      const top = d.messages.at(-1)?.id || 0;
+      if (top === last) return;
+      last = top;
+      log.replaceChildren(...(d.messages.length ? d.messages.map((m) => el('div', m.mine ? 'msg mine' : 'msg', m.text)) : [empty('Напиши первым.')]));
+      log.scrollTop = log.scrollHeight;
+    };
+    const load = async () => { try { show(await (await fetch('/api/profile/chat?nick=' + encodeURIComponent(p.nick))).json()); } catch { err.textContent = 'Сервер не отвечает'; } };
+    const f = el('form', 'row', input, el('button', 'b p', 'Отправить'));
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      try {
+        const d = await (await fetch('/api/profile/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nick: p.nick, text }) })).json();
+        show(d); if (!d.messages) input.value = text;
+      } catch { err.textContent = 'Сервер не отвечает'; input.value = text; }
+    };
+    box.append(el('div', 'row', el('h3', '', p.nick), button('Закрыть', () => box.close())), log, err, f);
+    box.onclose = () => { clearInterval(timer); box.remove(); draw(); };
+    document.body.append(box); box.showModal(); input.focus();
+    load(); timer = setInterval(load, 4000);
+  }
+
   const list = (title, items, none) => [el('h3', '', title + ' ', el('span', 'count', String(items.length))), items.length ? el('div', 'list', ...items) : empty(none)];
 
   const TABS = {
@@ -84,9 +123,9 @@
         link('Купить или продлить →', 'pricing.html', 'b'),
         ...list('Мои ключи', data.codes.map((c) => el('div', 'item', el('b', '', c.code),
           el('span', '', c.status === 'Активен' ? `до ${date(c.until)}` : `${c.status} · ${c.days} дн.`), el('span', 'acts', copy(c.code)))), 'Ключей пока нет.')))]],
-    friends: ['Друзья', () => [head('Друзья', 'Добавляй по нику и принимай заявки.'), el('div', 'two eq',
+    friends: ['Друзья', () => [head('Друзья', 'Добавляй по нику, смотри, кто в сети, и переписывайся.'), el('div', 'two eq',
       card(form('Ник друга', 'Добавить', 16, (nick) => send('friend', { nick })),
-        ...list('Твои друзья', data.friends.map((p) => person(p, button('Удалить', () => send('unfriend', { nick: p.nick })))), 'Добавь друга по нику.')),
+        ...list('Твои друзья', data.friends.map(pal), 'Добавь друга по нику.')),
       card(...list('Входящие заявки', data.incoming.map((p) => person(p, button('Принять', () => send('friend', { nick: p.nick }), 'b p'),
           button('Отклонить', () => send('unfriend', { nick: p.nick })))), 'Новых заявок нет.'),
         ...list('Отправленные заявки', data.outgoing.map((p) => person(p, button('Отменить', () => send('unfriend', { nick: p.nick })))), 'Отправленных заявок нет.')))]],
