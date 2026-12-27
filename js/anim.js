@@ -31,10 +31,10 @@
   }, { passive: true });
 })();
 
-// Бесплатное время: строчка на главной и в ценах, после 15 января пропадает сама.
+// Бесплатное время: строчка на главной и в ценах, 16 января пропадает сама.
 (() => {
   const head = document.querySelector('header .p[download], header.ph');
-  if (Date.now() >= Date.parse('2027-01-15T00:00:00+05:00') || !/(\/|index|pricing)(\.html)?$/.test(location.pathname)) return;
+  if (Date.now() >= Date.parse('2027-01-16T00:00:00+05:00') || !/(\/|index|pricing)(\.html)?$/.test(location.pathname)) return;
   const box = head?.closest('header');
   if (!box) return;
   const line = document.createElement('p');
