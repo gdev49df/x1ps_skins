@@ -58,7 +58,8 @@
   window.x1ps = { me, show };
   me.then((user) => {
     if (!user.nick) { if (query.get('register')) show('register'); return; }
-    const [enter, join] = links;
+    const [enter, join, ...rest] = links;
+    rest.forEach((a) => a.remove());
     enter.textContent = user.nick; enter.onclick = null; enter.className = 'b'; enter.removeAttribute('data-auth');
     join.textContent = 'Скачать ↓'; join.href = 'install.html'; join.onclick = null;
   });

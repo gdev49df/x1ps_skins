@@ -32,10 +32,16 @@ for page in PAGES:
     nav = ''.join(f'<a{" class=\"on\"" if p == page else ""} href="{url}">{t}</a>' for p, url, t in NAV)
     scripts = ''.join(f'<script src="js/{s}.js"></script>' for s in ['background'] + SCRIPTS.get(page, []) + ['auth'] + (['profile'] if page == 'profile' else []) + ['anim'])
     body = read(f'pages/{page}.html').replace('@LOGO@', logo).replace('@PLANS@', plans())
-    foot = ('<footer><div class="foot"><div><b>X1ps skins</b><br>Визуальный мод для Minecraft<br>1.21.4 и 1.21.11</div>'
-            '<div><b>Разделы</b><a href="index.html">Главная</a><a href="pricing.html">Цены</a><a href="install.html">Установка</a></div>'
-            '<div><b>Поддержка</b><a href="help.html">Частые вопросы</a><a href="profile.html">Мой профиль</a></div></div>'
-            'Не связано с Mojang и Microsoft. Разработано gDev</footer>')
+    col = lambda title, *rows: f'<div><h4>{title}</h4>' + ''.join(rows) + '</div>'
+    to = lambda url, text, more='': f'<a href="{url}"{more}>{text}</a>'
+    soon = lambda text: f'<span>{text} <i class="soon">скоро</i></span>'
+    foot = (f'<footer><div class="foot"><div class="about"><a class="brand" href="index.html">{logo}<b>X1ps skins</b></a>'
+            '<p>X1ps skins — визуальный мод для Minecraft Java 1.21.4 и 1.21.11. Скины, звуки, прицел и интерфейс в одном меню.</p></div>'
+            + col('Продукт', to('index.html#in', 'Возможности'), to('install.html', 'Скачать'), to('pricing.html', 'Цены'), to('help.html', 'Помощь'))
+            + col('Аккаунт', to('profile.html', 'Профиль'), to('profile.html', 'Войти', ' data-auth="login"'), to('profile.html', 'Регистрация', ' data-auth="register"'))
+            + col('Сообщество', soon('Discord'), soon('Telegram'))
+            + '</div><div class="low"><span>© 2026 X1ps skins · Разработано gDev</span><span>Minecraft Java · Fabric · 1.21.4 и 1.21.11</span>'
+            '<span>Не связан с Mojang и Microsoft.</span></div></footer>')
     open(H + page + '.html', 'w', encoding='utf-8').write(
         f'<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
         f'<title>{TITLES[page]}</title><link rel="stylesheet" href="css/site.css"></head>\n'

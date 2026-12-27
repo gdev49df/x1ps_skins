@@ -88,7 +88,15 @@ h1 em.i,h2 em{display:inline;font-style:italic}
 .info{margin-top:16px;text-align:left}.info div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--l)}.info span{color:var(--d)}
 .err{color:#ffa8b4;margin-top:12px;font-size:14px}
 footer{width:100%;border-top:1px solid var(--l);margin-top:90px;padding:34px 4% 36px;background:#08080cb3}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;max-width:980px;margin:0 auto 22px;text-align:left}.foot a{display:block;margin-top:6px}.foot a:hover{color:var(--t)}.foot b{color:var(--t)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;max-width:1200px;margin:0 auto;padding:22px 0 30px;text-align:left;font-size:14px}
+.foot .brand{display:flex;align-items:center;gap:10px}.foot .brand .logo{width:34px;height:20px}.foot .brand b{color:var(--t);font-size:15px}
+.foot p{max-width:300px;margin:18px 0 0;line-height:1.65}
+.foot h4{margin:0 0 20px;color:var(--t);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.foot>div:not(.about)>*:not(h4){display:block;width:fit-content;margin-top:12px}.foot>div:not(.about) a:hover{color:var(--t)}
+.foot .soon{font-style:normal;font-size:11px;background:#ffffff12;border-radius:99px;padding:2px 8px;margin-left:4px}
+.low{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1200px;margin:0 auto;padding-top:22px;border-top:1px solid var(--l)}
+@media(max-width:760px){.foot{grid-template-columns:1fr 1fr;gap:26px}.foot .about{grid-column:1/-1}.low{justify-content:center;text-align:center;flex-direction:column}}
+.checks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;list-style:none;color:var(--d);font-size:13.5px}.checks li:before{content:"✓";color:#8fe0a8;margin-right:8px}
 #fx{height:520px}body.home #fx{height:760px}
 @media(max-width:760px){.two,.help{grid-template-columns:minmax(0,1fr);gap:10px}.plans .k{max-width:420px;flex-basis:100%}}
 
