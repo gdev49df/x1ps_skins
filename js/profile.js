@@ -107,6 +107,17 @@
     load(); timer = setInterval(load, 4000);
   }
 
+  // Код для входа в моде: пароль в игре вводить не нужно.
+  const connect = () => {
+    const out = el('p', '', 'Получи код и введи его в меню мода: нажми на карточку со своим ником.');
+    const get = button('Получить код', async () => {
+      try {
+        const d = await (await fetch('/api/profile/link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json();
+        out.textContent = d.error || 'Код: ' + d.link + ' — действует ' + d.minutes + ' минут';
+      } catch { out.textContent = 'Сервер не отвечает'; }
+    });
+    return el('div', 'card connect', el('h3', '', 'Подключить мод'), out, get);
+  };
   const list = (title, items, none) => [el('h3', '', title + ' ', el('span', 'count', String(items.length))), items.length ? el('div', 'list', ...items) : empty(none)];
 
   const TABS = {
@@ -128,7 +139,7 @@
         ...list('Твои друзья', data.friends.map(pal), 'Добавь друга по нику.')),
       card(...list('Входящие заявки', data.incoming.map((p) => person(p, button('Принять', () => send('friend', { nick: p.nick }), 'b p'),
           button('Отклонить', () => send('unfriend', { nick: p.nick })))), 'Новых заявок нет.'),
-        ...list('Отправленные заявки', data.outgoing.map((p) => person(p, button('Отменить', () => send('unfriend', { nick: p.nick })))), 'Отправленных заявок нет.')))]],
+        ...list('Отправленные заявки', data.outgoing.map((p) => person(p, button('Отменить', () => send('unfriend', { nick: p.nick })))), 'Отправленных заявок нет.'), connect()))]],
     invite: ['Приглашения', () => {
       const url = `${location.origin}/?register=1&ref=${data.ref}`;
       return [head('Приглашения', 'Отправь другу свою ссылку.'), card(el('h3', '', 'Твоя ссылка'), el('div', 'row', el('code', '', url), copy(url)),
