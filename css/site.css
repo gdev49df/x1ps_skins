@@ -211,3 +211,4 @@ body.home header p{font-size:clamp(16px,2vw,19px);max-width:720px;margin-top:26p
 .auth .err:not(:empty),#me .err:not(:empty){animation:shake .35s}@keyframes shake{25%{translate:-6px 0}75%{translate:6px 0}}
 }
 
+.bento .shot{margin-top:auto;padding-top:4px}.bento .shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--l)}.bento .w2 .shot img{aspect-ratio:8/7}
