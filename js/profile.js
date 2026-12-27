@@ -118,15 +118,15 @@
 
   function draw() {
     if (!TABS[tab]) tab = 'view';
-    const banner = el('div', 'banner', button('Сменить баннер', () => pick('banner', 1200, 320), 'b swapb'));
-    const who = el('div', 'who', face(data, 'ava'), el('div', '', el('h1', '', data.nick),
+    const banner = el('div', 'banner', button('Сменить баннер', () => pick('banner', 1200, 320), 'b swapb'),
+      el('div', 'who', face(data, 'ava'), el('div', '', el('h1', '', data.nick),
         el('div', 'tags', el('span', '', 'Пользователь'), el('span', '', data.tag), el('span', 'green', 'Аккаунт X1ps')),
-        el('small', '', 'В X1ps с ', el('b', '', date(data.created)), ' · ', button('Изменить фото', () => pick('avatar', 128, 128), 'txt'))));
-    if (data.banner) { banner.style.backgroundImage = `linear-gradient(transparent 55%,#0a090f66),url(${data.banner})`; }
+        el('small', '', 'В X1ps с ', el('b', '', date(data.created)), ' · ', button('Изменить фото', () => pick('avatar', 128, 128), 'txt')))));
+    if (data.banner) { banner.style.backgroundImage = `linear-gradient(#0a090f33,#0a090fd9),url(${data.banner})`; }
     const bar = el('nav', 'ptabs', ...Object.entries(TABS).map(([id, [name]]) =>
       button(name, () => { tab = id; note = ''; history.replaceState(null, '', '#' + id); draw(); }, id === tab ? 'on' : '')),
       button('Выйти', leave, 'out'));
-    root.replaceChildren(banner, who, bar, el('output', 'err', note), ...TABS[tab][1]());
+    root.replaceChildren(banner, bar, el('output', 'err', note), ...TABS[tab][1]());
     if (shown !== tab) appear();
     shown = tab;
   }
