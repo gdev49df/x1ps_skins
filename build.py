@@ -30,7 +30,7 @@ def plans():
 
 for page in PAGES:
     nav = ''.join(f'<a{" class=\"on\"" if p == page else ""} href="{url}">{t}</a>' for p, url, t in NAV)
-    scripts = ''.join(f'<script src="js/{s}.js"></script>' for s in ['background'] + SCRIPTS.get(page, []))
+    scripts = ''.join(f'<script src="js/{s}.js"></script>' for s in ['background'] + SCRIPTS.get(page, []) + ['anim'])
     body = read(f'pages/{page}.html').replace('@LOGO@', logo).replace('@PLANS@', plans())
     foot = ('<footer><div class="foot"><div><b>X1ps skins</b><br>Визуальный мод для Minecraft<br>1.21.4 и 1.21.11</div>'
             '<div><b>Разделы</b><a href="index.html">Главная</a><a href="prices.html">Цены</a><a href="install.html">Установка</a></div>'
