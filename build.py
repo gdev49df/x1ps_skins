@@ -24,7 +24,7 @@ def plans():
         badge = {30: 'Выбор игроков', 365: 'Выгоднее всего'}.get(days)
         out.append(f'<div class="k{" best" if best else ""}">' + (f'<i>{badge}</i>' if badge else '') +
             f'<span class="tag">{days} дней</span><h3>{name}</h3><strong>{price} ₽</strong><p class="per">{per}</p><p class="about">{about}</p>'
-            '<ul><li>Все скины</li><li>Звуки и боссбары</li><li>Облачные конфиги</li><li>Друзья и чат <span class="soon">скоро</span></li></ul>'
+            '<ul><li>Все скины</li><li>Броня и боссбары</li><li>Облачные конфиги</li><li>Друзья и чат <span class="soon">скоро</span></li></ul>'
             f'<button class="b{" p" if best else ""}" data-days="{days}" data-price="{price}" disabled>Оплата — скоро</button></div>')
     return '<div class="plans">' + ''.join(out) + '</div>'
 
@@ -36,7 +36,7 @@ for page in PAGES:
     to = lambda url, text, more='': f'<a href="{url}"{more}>{text}</a>'
     soon = lambda text: f'<span>{text} <i class="soon">скоро</i></span>'
     foot = (f'<footer><div class="foot"><div class="about"><a class="brand" href="index.html">{logo}<b>X1ps skins</b></a>'
-            '<p>X1ps skins — визуальный мод для Minecraft Java 1.21.4 и 1.21.11. Скины, звуки, прицел и интерфейс в одном меню.</p></div>'
+            '<p>X1ps skins — визуальный мод для Minecraft Java 1.21.4 и 1.21.11. Скины, прицел и интерфейс в одном меню.</p></div>'
             + col('Продукт', to('index.html#in', 'Возможности'), to('install.html', 'Скачать'), to('pricing.html', 'Цены'), to('help.html', 'Помощь'))
             + col('Аккаунт', to('profile.html', 'Профиль'), to('profile.html', 'Войти', ' data-auth="login"'), to('profile.html', 'Регистрация', ' data-auth="register"'))
             + col('Сообщество', soon('Discord'), soon('Telegram'))
