@@ -10,9 +10,9 @@
   // Блоки вкладки выезжают по очереди, числа добегают до значения.
   function appear() {
     if (still) return;
-    root.querySelectorAll('.sh, .card, .item, .none').forEach((e, i) => e.animate(
-      [{ opacity: 0, translate: '0 24px', filter: 'blur(5px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }],
-      { duration: 520, delay: Math.min(i, 10) * 60, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' }));
+    root.querySelectorAll('.sh, .card').forEach((e, i) => e.animate(
+      [{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+      { duration: 400, delay: i * 60, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' }));
     root.querySelectorAll('.stat b').forEach((b) => {
       const end = Number(b.textContent);
       if (!Number.isInteger(end) || end < 1) return;
@@ -116,8 +116,6 @@
         location.reload();
       }, 'out'));
     root.replaceChildren(banner, bar, el('output', 'err', note), ...TABS[tab][1]());
-    // Шапка профиля анимируется один раз, содержимое — при смене вкладки.
-    if (shown) { banner.style.animation = 'none'; bar.style.animation = 'none'; root.querySelectorAll('.ava, .tags span').forEach((e) => { e.style.animation = 'none'; }); }
     if (shown !== tab) appear();
     shown = tab;
   }
