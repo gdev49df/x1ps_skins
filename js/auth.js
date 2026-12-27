@@ -2,7 +2,7 @@
 (() => {
   const logo = document.querySelector('.brand .logo').outerHTML;
   const field = (name, label, type, hint, auto, max) => `<label>${label}<span><input name="${name}" type="${type}" placeholder="${hint}"
-    autocomplete="${auto}" maxlength="${max}" required>${type === 'password' ? '<button type="button" class="eye" aria-label="Показать пароль">👁</button>' : ''}</span></label>`;
+    autocomplete="${auto}" maxlength="${max}" required>${type === 'password' ? '<button type="button" class="eye" aria-label="Показать пароль"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>' : ''}</span></label>`;
   const box = document.createElement('dialog');
   box.className = 'auth';
   document.body.append(box);
@@ -11,7 +11,7 @@
   function draw() {
     const reg = mode === 'register';
     box.innerHTML = `<button class="x" aria-label="Закрыть">×</button>${logo}
-      <h3>${reg ? 'Добро пожаловать в X1ps.' : 'С возвращением.'}</h3>
+      <h3>${reg ? 'Добро пожаловать в X1ps skins.' : 'С возвращением.'}</h3>
       <p>${reg ? 'Уже есть аккаунт?' : 'Нет аккаунта?'} <button type="button" class="swap">${reg ? 'Войти' : 'Зарегистрироваться'}</button></p>
       <form>${reg
         ? field('nick', 'Ник', 'text', '3–16 символов: латиница, цифры, _', 'username', 16) + field('email', 'Почта', 'email', 'Для входа', 'email', 254) +
