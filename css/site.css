@@ -82,7 +82,7 @@ footer{width:100%;border-top:1px solid var(--l);margin-top:90px;padding:34px 4% 
 /* ---------- «Всё, что нужно»: мозаика ---------- */
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;text-align:left;margin-bottom:12px}
 .bento .k{display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:radial-gradient(circle at 80% 110%,#b29cf01f,transparent 55%),linear-gradient(#15151cdd,#0c0c11dd)}
-.w2{grid-column:span 2}.w4{grid-column:span 4}.w6{grid-column:span 6}
+.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.w6{grid-column:span 6}
 .ic{width:36px;height:36px;padding:8px;border:1px solid var(--l);border-radius:11px;background:#ffffff0a;fill:none;stroke:var(--a);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
 .bento h3{font-size:17px;margin-bottom:4px}
 .vis{margin-top:auto;padding-top:18px}
@@ -100,7 +100,7 @@ footer{width:100%;border-top:1px solid var(--l);margin-top:90px;padding:34px 4% 
 .rows{display:grid;gap:7px}.rows div{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border:1px solid var(--l);border-radius:11px;background:#ffffff08;font-size:12.5px}.rows span{color:var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rows .on{border-color:var(--a);background:#b29cf01a}
 .chat{display:flex;flex-direction:column;gap:8px;max-width:520px;width:100%;font-size:13px}.chat div{align-self:flex-start;padding:9px 14px;border:1px solid var(--l);border-radius:14px;background:#ffffff0a}.chat .me{align-self:flex-end;background:#b29cf02b;border-color:#b29cf066}
 .bento .chat{align-self:center}
-@media(max-width:760px){.w2,.w4,.w6{grid-column:span 6}.items{grid-template-columns:repeat(4,1fr)}.orbs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.w2,.w3,.w4,.w6{grid-column:span 6}.items{grid-template-columns:repeat(4,1fr)}.orbs{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){.wave i{animation:none}}
 
 /* ---------- шапка ---------- */
@@ -212,3 +212,4 @@ body.home header p{font-size:clamp(16px,2vw,19px);max-width:720px;margin-top:26p
 }
 
 .bento .shot{margin-top:auto;padding-top:4px}.bento .shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--l)}.bento .w2 .shot img{aspect-ratio:8/7}
+.bento .w6 .shot img{aspect-ratio:21/9}@media(max-width:760px){.bento .w6 .shot img{aspect-ratio:16/9}}

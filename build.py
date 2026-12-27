@@ -10,7 +10,7 @@ PAGES = ['index', 'pricing', 'install', 'help', 'profile']
 NAV = [('index', 'index.html', 'Главная'), ('', 'index.html#in', 'Возможности'), ('install', 'install.html', 'Скачать'),
        ('pricing', 'pricing.html', 'Цены'), ('help', 'help.html', 'Помощь'), ('profile', 'profile.html', 'Профиль')]
 TITLES = {'index': 'X1ps skins', 'pricing': 'Цены · X1ps skins', 'install': 'Установка · X1ps skins', 'help': 'Помощь · X1ps skins', 'profile': 'Профиль · X1ps skins'}
-SCRIPTS = {'index': ['pics-data', 'features'], 'pricing': ['shop'], 'profile': ['shop']}
+SCRIPTS = {'index': [], 'pricing': ['shop'], 'profile': ['shop']}
 
 # Тарифы: дни, название, цена, подпись, для кого. Цены должны совпадать с PLANS в воркере.
 PLANS = [(7, 'Неделя', 39, '≈ 6 ₽ в день', 'Попробовать'), (30, 'Месяц', 129, '≈ 129 ₽ в месяц', 'В своём ритме'),
