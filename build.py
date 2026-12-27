@@ -5,7 +5,10 @@ H = os.path.dirname(os.path.abspath(__file__)) + '/'
 read = lambda p: open(H + p, encoding='utf-8').read()
 logo = read('logo.svg').strip().replace('<svg ', '<svg class="logo" aria-hidden="true" ')
 
-NAV = [('index', 'Главная', 'h'), ('prices', 'Цены', ''), ('install', 'Установка', ''), ('help', 'Помощь', ''), ('profile', 'Профиль', '')]
+PAGES = ['index', 'prices', 'install', 'help', 'profile']
+# Пункты шапки: страница, ссылка, название.
+NAV = [('index', 'index.html', 'Главная'), ('', 'index.html#in', 'Возможности'), ('install', 'install.html', 'Скачать'),
+       ('prices', 'prices.html', 'Цены'), ('help', 'help.html', 'Помощь'), ('profile', 'profile.html', 'Профиль')]
 TITLES = {'index': 'X1ps skins', 'prices': 'Цены · X1ps skins', 'install': 'Установка · X1ps skins', 'help': 'Помощь · X1ps skins', 'profile': 'Профиль · X1ps skins'}
 SCRIPTS = {'index': ['demo-data', 'demo', 'features'], 'prices': ['shop'], 'profile': ['shop']}
 
@@ -25,8 +28,8 @@ def plans():
             f'<button class="b{" p" if best else ""}" data-days="{days}" data-price="{price}" disabled>Оплата — скоро</button></div>')
     return '<div class="plans">' + ''.join(out) + '</div>'
 
-for page, _, _ in NAV:
-    nav = ''.join(f'<a class="{cls}{" on" if p == page else ""}" href="{p}.html">{t}</a>' for p, t, cls in NAV)
+for page in PAGES:
+    nav = ''.join(f'<a{" class=\"on\"" if p == page else ""} href="{url}">{t}</a>' for p, url, t in NAV)
     scripts = ''.join(f'<script src="js/{s}.js"></script>' for s in ['background'] + SCRIPTS.get(page, []))
     body = read(f'pages/{page}.html').replace('@LOGO@', logo).replace('@PLANS@', plans())
     foot = ('<footer><div class="foot"><div><b>X1ps skins</b><br>Визуальный мод для Minecraft<br>1.21.4 и 1.21.11</div>'
@@ -37,4 +40,5 @@ for page, _, _ in NAV:
         f'<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
         f'<title>{TITLES[page]}</title><link rel="stylesheet" href="css/site.css"></head>\n'
         f'<body class="{"home" if page == "index" else "inner"}"><canvas></canvas>\n'
-        f'<nav><b>{logo}X1ps skins</b><div>{nav}</div></nav>\n<canvas id="fx"></canvas>\n<main>\n{body}</main>\n{foot}\n{scripts}</body></html>\n')
+        f'<div class="bar"><div><a class="brand" href="index.html">{logo}X1ps skins</a><nav>{nav}</nav>'
+        f'<div class="acts"><a class="in" href="profile.html">Войти</a><a class="b p" href="prices.html">Купить →</a></div></div></div>\n<canvas id="fx"></canvas>\n<main>\n{body}</main>\n{foot}\n{scripts}</body></html>\n')

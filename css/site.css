@@ -5,9 +5,6 @@
 body{background:var(--bg);color:var(--t);font:15px/1.6 O,system-ui,sans-serif;overflow-x:hidden}
 body>canvas:first-child{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
 a{color:inherit;text-decoration:none}
-nav{position:sticky;top:10px;z-index:5;margin:10px auto 0;width:min(720px,94%);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 18px;border:1px solid var(--l);border-radius:40px;background:#0c0c12dd;backdrop-filter:blur(14px)}
-nav b{font-weight:800}nav div{display:flex;gap:2px}nav div a{padding:6px 11px;border-radius:30px;color:var(--d);font-size:13.5px}nav div a:hover{background:#ffffff14;color:var(--t)}
-@media(max-width:520px){nav div a.h{display:none}}
 section,header,footer{width:min(980px,92%);margin:0 auto;text-align:center}
 header{padding:80px 0 40px}
 h1{font-size:clamp(38px,9vw,80px);line-height:1.05;letter-spacing:-.03em}
@@ -65,7 +62,6 @@ header{padding-top:52px}
 /* ---------- страницы ---------- */
 body{min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
-nav div a.on{background:#b29cf026;color:var(--t)}
 h1 em.i,h2 em{display:inline;font-style:italic}
 .ph{padding:70px 0 34px}.ph h1{font-size:clamp(36px,8vw,64px)}.ph p{margin:14px auto 0}
 .sub{color:var(--d);max-width:520px;margin:-12px auto 26px}
@@ -95,7 +91,6 @@ footer{width:100%;border-top:1px solid var(--l);margin-top:90px;padding:34px 4% 
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;max-width:980px;margin:0 auto 22px;text-align:left}.foot a{display:block;margin-top:6px}.foot a:hover{color:var(--t)}.foot b{color:var(--t)}
 #fx{height:520px}body.home #fx{height:760px}
 @media(max-width:760px){.two,.help{grid-template-columns:minmax(0,1fr);gap:10px}.plans .k{max-width:420px;flex-basis:100%}}
-@media(max-width:520px){nav{padding-left:10px}nav b{font-size:0}nav b .logo{margin:0}nav div a{padding:6px 8px;font-size:12.5px}nav div a.h{display:none}}
 
 /* ---------- «Всё, что нужно»: мозаика ---------- */
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;text-align:left;margin-bottom:12px}
@@ -120,3 +115,14 @@ footer{width:100%;border-top:1px solid var(--l);margin-top:90px;padding:34px 4% 
 .bento .chat{align-self:center}
 @media(max-width:760px){.w2,.w4,.w6{grid-column:span 6}.items{grid-template-columns:repeat(4,1fr)}.orbs{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){.wave i{animation:none}}
+
+/* ---------- шапка ---------- */
+.bar{position:sticky;top:0;z-index:5;width:100%;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
+.bar.on{background:#08080df2;border-color:var(--l);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bar>div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:min(1220px,94%);margin:0 auto;padding:12px 0}
+.brand{justify-self:start;display:flex;align-items:center;font-weight:800;font-size:17px;white-space:nowrap}
+.bar nav{display:flex;gap:2px;padding:5px;border:1px solid var(--l);border-radius:40px;background:#0c0c12cc}
+.bar nav a{padding:8px 16px;border-radius:30px;font-size:14px;white-space:nowrap;color:#d6d3df}.bar nav a:hover{background:#ffffff0f}.bar nav a.on{background:#ffffff17;color:#fff}
+.acts{justify-self:end;display:flex;align-items:center;gap:8px;white-space:nowrap}.acts .in{padding:8px 12px;font-weight:600;font-size:14px}.acts .b{margin:0;padding:9px 20px;font-size:14px}
+@media(max-width:980px){.bar>div{grid-template-columns:1fr auto;padding:10px 0}.bar nav{order:3;grid-column:1/-1;justify-self:center;max-width:100%;overflow-x:auto;scrollbar-width:none}.bar nav a{padding:7px 12px;font-size:13px}}
+#in{scroll-margin-top:110px}
