@@ -7,7 +7,7 @@ logo = read('logo.svg').strip().replace('<svg ', '<svg class="logo" aria-hidden=
 
 NAV = [('index', 'Главная', 'h'), ('prices', 'Цены', ''), ('install', 'Установка', ''), ('help', 'Помощь', ''), ('profile', 'Профиль', '')]
 TITLES = {'index': 'X1ps skins', 'prices': 'Цены · X1ps skins', 'install': 'Установка · X1ps skins', 'help': 'Помощь · X1ps skins', 'profile': 'Профиль · X1ps skins'}
-SCRIPTS = {'index': ['demo-data', 'demo'], 'prices': ['shop'], 'profile': ['shop']}
+SCRIPTS = {'index': ['demo-data', 'demo', 'features'], 'prices': ['shop'], 'profile': ['shop']}
 
 # Тарифы: дни, название, цена, подпись, для кого. Цены должны совпадать с PLANS в воркере.
 PLANS = [(7, 'Неделя', 39, '≈ 6 ₽ в день', 'Попробовать'), (30, 'Месяц', 129, '≈ 129 ₽ в месяц', 'В своём ритме'),
@@ -17,11 +17,11 @@ PLANS = [(7, 'Неделя', 39, '≈ 6 ₽ в день', 'Попробоват�
 def plans():
     out = []
     for days, name, price, per, about in PLANS:
-        best = days == 365
-        out.append(f'<div class="k{" best" if best else ""}">' + ('<i>Выгоднее всего</i>' if best else '') +
+        best = days == 30
+        badge = {30: 'Выбор игроков', 365: 'Выгоднее всего'}.get(days)
+        out.append(f'<div class="k{" best" if best else ""}">' + (f'<i>{badge}</i>' if badge else '') +
             f'<span class="tag">{days} дней</span><h3>{name}</h3><strong>{price} ₽</strong><p class="per">{per}</p><p class="about">{about}</p>'
             '<ul><li>Все скины</li><li>Звуки и боссбары</li><li>Облачные конфиги</li><li>Друзья и чат <span class="soon">скоро</span></li></ul>'
-            '<div class="chips"><span>RollyPay</span><span>Код сразу</span></div>'
             f'<button class="b{" p" if best else ""}" data-days="{days}" data-price="{price}" disabled>Оплата — скоро</button></div>')
     return '<div class="plans">' + ''.join(out) + '</div>'
 

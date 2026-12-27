@@ -18,8 +18,7 @@ const store = { get() { try { return localStorage.getItem('x1ps-order') || local
     b.textContent = `Купить за ${b.dataset.price} ₽ →`;
     b.onclick = async () => {
       b.disabled = true;
-      const days = Number(b.dataset.days), promo = days === 30 ? byId('promo')?.value.trim() : '';
-      const d = await api('pay', { days, promo });
+      const d = await api('pay', { days: Number(b.dataset.days) });
       if (d.url) { store.set(d.order); location.href = d.url; return; }
       b.disabled = false;
       alert(d.error || 'Платёж не создан, попробуйте позже');
