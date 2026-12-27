@@ -40,8 +40,8 @@ function draw(t){if(on&&t-last>33){last=t;g.clearRect(0,0,w,H);g.textAlign='cent
 for(let k=0;k<heat.length;k++)heat[k]*=.94;if(p)hold(T);
 for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i;
 const a=Math.sin(i*.13+T*.35)+Math.sin(j*.17-T*.27)+Math.sin((i+j)*.07+T*.2)+Math.sin((i-j*1.6)*.11);
-const v=Math.max((a-1.2)*.34,heat[k]);if(v<.08)continue;
-g.fillStyle=v>.75?'#f0ecff':'#b29cf0';g.globalAlpha=Math.min(1,.12+v*.85);g.fillText(v>.62?'×':v>.45?'o':v>.25?'+':'–',i*S+6,j*S+6)}}
+const amb=(a-1.2)*.34,v=Math.max(amb,heat[k]);if(v<.08)continue;
+g.fillStyle=amb>.75&&amb>=heat[k]?'#f0ecff':'#b29cf0';g.globalAlpha=Math.min(1,.12+v*.85);g.fillText(v>.62?'×':v>.45?'o':v>.25?'+':'–',i*S+6,j*S+6)}}
 if(!still)requestAnimationFrame(draw)}
 size();requestAnimationFrame(draw)})();
 // Шапка темнеет, когда страницу прокрутили.

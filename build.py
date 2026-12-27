@@ -5,12 +5,12 @@ H = os.path.dirname(os.path.abspath(__file__)) + '/'
 read = lambda p: open(H + p, encoding='utf-8').read()
 logo = read('logo.svg').strip().replace('<svg ', '<svg class="logo" aria-hidden="true" ')
 
-PAGES = ['index', 'prices', 'install', 'help', 'profile']
+PAGES = ['index', 'pricing', 'install', 'help', 'profile']
 # Пункты шапки: страница, ссылка, название.
 NAV = [('index', 'index.html', 'Главная'), ('', 'index.html#in', 'Возможности'), ('install', 'install.html', 'Скачать'),
-       ('prices', 'prices.html', 'Цены'), ('help', 'help.html', 'Помощь'), ('profile', 'profile.html', 'Профиль')]
-TITLES = {'index': 'X1ps skins', 'prices': 'Цены · X1ps skins', 'install': 'Установка · X1ps skins', 'help': 'Помощь · X1ps skins', 'profile': 'Профиль · X1ps skins'}
-SCRIPTS = {'index': ['demo-data', 'demo', 'features'], 'prices': ['shop'], 'profile': ['shop']}
+       ('pricing', 'pricing.html', 'Цены'), ('help', 'help.html', 'Помощь'), ('profile', 'profile.html', 'Профиль')]
+TITLES = {'index': 'X1ps skins', 'pricing': 'Цены · X1ps skins', 'install': 'Установка · X1ps skins', 'help': 'Помощь · X1ps skins', 'profile': 'Профиль · X1ps skins'}
+SCRIPTS = {'index': ['demo-data', 'demo', 'features'], 'pricing': ['shop'], 'profile': ['shop']}
 
 # Тарифы: дни, название, цена, подпись, для кого. Цены должны совпадать с PLANS в воркере.
 PLANS = [(7, 'Неделя', 39, '≈ 6 ₽ в день', 'Попробовать'), (30, 'Месяц', 129, '≈ 129 ₽ в месяц', 'В своём ритме'),
@@ -33,7 +33,7 @@ for page in PAGES:
     scripts = ''.join(f'<script src="js/{s}.js"></script>' for s in ['background'] + SCRIPTS.get(page, []) + ['auth', 'anim'])
     body = read(f'pages/{page}.html').replace('@LOGO@', logo).replace('@PLANS@', plans())
     foot = ('<footer><div class="foot"><div><b>X1ps skins</b><br>Визуальный мод для Minecraft<br>1.21.4 и 1.21.11</div>'
-            '<div><b>Разделы</b><a href="index.html">Главная</a><a href="prices.html">Цены</a><a href="install.html">Установка</a></div>'
+            '<div><b>Разделы</b><a href="index.html">Главная</a><a href="pricing.html">Цены</a><a href="install.html">Установка</a></div>'
             '<div><b>Поддержка</b><a href="help.html">Частые вопросы</a><a href="profile.html">Проверить код</a></div></div>'
             'Не связано с Mojang и Microsoft. Разработано gDev</footer>')
     open(H + page + '.html', 'w', encoding='utf-8').write(

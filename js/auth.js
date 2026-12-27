@@ -56,7 +56,7 @@
     }
     const [enter, join] = links;
     enter.textContent = me.nick; enter.onclick = null;
-    join.textContent = 'Купить →'; join.href = 'prices.html'; join.onclick = null;
+    join.textContent = 'Купить →'; join.href = 'pricing.html'; join.onclick = null;
     if (!panel) return;
     panel.textContent = '';
     const add = (tag, text, cls) => { const el = document.createElement(tag); el.textContent = text; if (cls) el.className = cls; panel.append(el); return el; };

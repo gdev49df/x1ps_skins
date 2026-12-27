@@ -1,6 +1,6 @@
 # X1ps skins — сайт
 
-Страницы: index, prices, install, help, profile.
+Страницы: index, pricing, install, help, profile.
 
 - `pages/` — тексты страниц;
 - `build.py` — общая шапка, подвал и тарифы (`python3 build.py` пересобирает `*.html`);
